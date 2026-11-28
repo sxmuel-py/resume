@@ -1,5 +1,4 @@
 import React from 'react';
-import Typewriter from './Typewriter';
 import { ArrowUpRight, ShieldCheck, Terminal, Sparkles, MapPin, Cpu, Database, Activity } from 'lucide-react';
 
 const Hero = () => {
@@ -62,11 +61,11 @@ const Hero = () => {
       {/* Main Cinematic Title */}
       <h1 className="hero-name r" style={{
         fontFamily: "var(--font-display)",
-        fontSize: "clamp(44px, 8vw, 98px)",
+        fontSize: "clamp(42px, 7.5vw, 92px)",
         fontWeight: "800",
-        lineHeight: "1.04",
+        lineHeight: "1.06",
         letterSpacing: "-0.04em",
-        marginBottom: "32px",
+        marginBottom: "28px",
         color: "#ffffff",
         maxWidth: "1150px",
       }}>
@@ -75,14 +74,10 @@ const Hero = () => {
           background: "linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%)",
           WebkitBackgroundClip: "text",
           WebkitTextFillColor: "transparent",
-          display: "inline-block",
+          display: "inline",
+          whiteSpace: "nowrap",
         }}>
-          <Typewriter phrases={[
-            "bulletproof systems.",
-            "multi-tenant SaaS.",
-            "offline-first platforms.",
-            "high-scale architecture."
-          ]} />
+          bulletproof systems.
         </span>
       </h1>
 

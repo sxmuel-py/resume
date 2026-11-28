@@ -6,10 +6,10 @@ const Experience = () => {
     {
       period: "2025 — Present",
       role: "Founder & Lead Systems Architect",
-      company: "NG SIMS",
+      company: "NG SIMS & Presence Pilot",
       tag: "Flagship Startup",
-      description: "Architected a multi-tenant school operating system supporting 100–500+ schools. Engineered offline-first IndexedDB score/attendance synchronization, automated Paystack payment disbursement, dynamic grading engines, and PostgreSQL Row-Level Security across 29 tables.",
-      skills: ["Next.js 16", "Supabase", "IndexedDB", "PostgreSQL RLS", "Paystack", "Bank Financing"],
+      description: "Architected a multi-tenant school operating system with subdomain routing and PostgreSQL Row-Level Security across 29 tables. Engineered offline-first IndexedDB score/attendance synchronization, automated Paystack payment disbursement, and the Presence Pilot automated attendance tracking engine.",
+      skills: ["Next.js 16", "Supabase", "IndexedDB", "PostgreSQL RLS", "Paystack", "React"],
       link: "https://www.ngsims.com.ng",
     },
     {

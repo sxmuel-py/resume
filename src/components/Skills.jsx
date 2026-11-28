@@ -1,80 +1,65 @@
 import React from "react";
-import { Shield, Layout, Server, Database, Cpu, CheckCircle } from "lucide-react";
+import { Shield, Layout, Database } from "lucide-react";
 
 const Skills = () => {
   const domains = [
     {
       title: "Security & Penetration Testing",
-      badge: "Zero-Trust · RLS",
-      description: "Auditing multi-tenant boundary isolation, session integrity, and identity escalation surfaces.",
+      badge: "Zero-Trust",
+      description: "Auditing multi-tenant boundary isolation, session tampering, and application authorization surfaces.",
       items: [
         "Vulnerability Assessment & Pentesting",
         "PostgreSQL Row-Level Security (RLS)",
-        "Zero-Trust RBAC & Session Protection",
-        "Burp Suite & OWASP Top 10",
+        "Zero-Trust RBAC & Session Defense",
         "Threat Modeling & Surface Mapping",
       ]
     },
     {
-      title: "Modern Full-Stack & Spatial Web",
-      badge: "Next.js 16 · Three.js",
-      description: "Building production web applications with high-fidelity graphics and robust state machines.",
+      title: "Full-Stack & Systems Architecture",
+      badge: "Next.js · TypeScript",
+      description: "Engineering production SaaS, offline-first data engines, and clean web applications.",
       items: [
-        "Next.js 16 (App Router) & Server Actions",
-        "Three.js & WebGL Spatial Experiences",
-        "TypeScript & React 19 / 18",
+        "Next.js 16 (App Router) & React",
+        "TypeScript & Node.js",
         "IndexedDB Offline Mutation Queues",
-        "Tailwind CSS & Spatial Glassmorphism",
+        "RESTful APIs & Webhooks Integration",
       ]
     },
     {
-      title: "Databases & High-Scale Architecture",
-      badge: "Multi-Tenant · Supabase",
-      description: "Engineering data persistence layers that guarantee zero cross-tenant contamination.",
+      title: "Databases & Cloud Infrastructure",
+      badge: "PostgreSQL · Linux",
+      description: "Designing reliable multi-tenant databases, migrations, and hardened server environments.",
       items: [
-        "PostgreSQL Multi-Tenant Schema Partitioning",
-        "Supabase Realtime & Auth Triggers",
-        "PGlite Embedded DB Test Runners",
-        "MS SQL Server & Query Optimization",
-        "Immutable Audit Logs & Write Locks",
-      ]
-    },
-    {
-      title: "Infrastructure & Enterprise Operations",
-      badge: "Cloudflare · Linux",
-      description: "Managing enterprise edge routing, identity providers, and compliance workflows.",
-      items: [
-        "Linux Server Administration & Hardening",
-        "Cloudflare Edge Routing & Vercel V10 API",
-        "Active Directory & Microsoft 365",
-        "Docker Containerization & CI/CD",
-        "ITIL Enterprise Standards & Paystack APIs",
+        "PostgreSQL & Supabase Multi-Tenancy",
+        "Linux Server Administration",
+        "Schema Migrations & Connection Pooling",
+        "Cloudflare Edge & Docker Containers",
       ]
     }
   ];
 
   return (
     <section id="skills" style={{
-      padding: "100px 24px",
-      maxWidth: "1200px",
+      padding: "90px 24px",
+      maxWidth: "1100px",
       margin: "0 auto",
       position: "relative",
     }}>
-      <div style={{ textAlign: "center", marginBottom: "60px" }}>
+      <div style={{ textAlign: "center", marginBottom: "48px" }}>
         <div className="apple-badge" style={{ display: "inline-block", marginBottom: "14px" }}>
           Core Competencies
         </div>
-        <h2 className="apple-headline" style={{ fontSize: "clamp(32px, 4.5vw, 56px)", marginBottom: "16px" }}>
-          Capabilities engineered for scale.
+        <h2 className="apple-headline" style={{ fontSize: "clamp(30px, 4.5vw, 50px)", marginBottom: "14px" }}>
+          Focused engineering toolkit.
         </h2>
-        <p className="apple-subheadline" style={{ fontSize: "17.5px", maxWidth: "600px", margin: "0 auto" }}>
-          A battle-tested spectrum covering kernel-level security audits to fluid, spatial user experiences.
+        <p className="apple-subheadline" style={{ fontSize: "16.5px", maxWidth: "540px", margin: "0 auto" }}>
+          A lean, battle-tested stack centered on security, architecture, and resilience.
         </p>
       </div>
 
       <div style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))",
+        gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
         gap: "24px",
       }}>
         {domains.map((d, i) => (

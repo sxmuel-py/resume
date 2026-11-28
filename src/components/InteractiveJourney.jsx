@@ -1,68 +1,94 @@
 import React, { useState } from "react";
-import { ArrowUpRight, Github, ExternalLink, ShieldCheck, Database, Layers, Sparkles, Terminal, Cpu, Lock, CheckCircle2, ChevronRight, Activity } from "lucide-react";
+import { ArrowUpRight, Github, ExternalLink, ShieldCheck, Database, Layers, Sparkles, Terminal, Cpu, Lock, CheckCircle2, ChevronRight, Activity, Clock } from "lucide-react";
 
 /**
  * Apple-grade Interactive Journey & Experience System.
- * Lets the visitor walk through Samuel's work step-by-step or filter by dimension.
+ * Clean, balanced walk-through covering NG SIMS, Presence Pilot, Sonar, Oculus, and Security Scripts.
  */
 const InteractiveJourney = () => {
   const [activeStage, setActiveStage] = useState(0);
 
   const stages = [
     {
-      id: "flagship",
+      id: "ngsims",
       title: "NG SIMS",
-      badge: "Stage 01 · Flagship Enterprise",
+      badge: "Stage 01 · Flagship SaaS",
       subtitle: "Multi-Tenant School Information Management Operating System",
-      pitch: "Engineered specifically for Nigerian institutional realities: intermittent power, unstable broadband, and stringent audit requirements.",
+      pitch: "A comprehensive institutional management platform built for modern educational workflows: subdomain-isolated multi-tenancy, offline attendance & grading sync, and automated billing reconciliations.",
       deepDive: [
         {
           label: "Multi-Tenant Partitioning",
-          value: "Subdomain-per-school routing backed by PostgreSQL Row-Level Security across 29 tables, preventing any cross-school data leakage.",
+          value: "Subdomain-per-school architecture backed by PostgreSQL Row-Level Security (RLS) across 29 tables to guarantee strict tenant isolation.",
         },
         {
           label: "Offline-First Synchronization",
-          value: "Client-side IndexedDB mutation queues buffer academic grades and daily attendance during outages and silently reconcile on reconnection.",
+          value: "Client-side IndexedDB mutation queues buffer academic grades and daily attendance during network downtime, auto-syncing upon reconnection.",
         },
         {
-          label: "Financial Infrastructure",
-          value: "Direct Paystack integration with automated school fee splitting, fee-reminder webhooks, and institutional financing via Lotus & Sterling Bank.",
+          label: "Financial Settlement Rails",
+          value: "Direct Paystack integration supporting automated school fee payment splitting, parent receipts, and automated transaction verification.",
         },
         {
-          label: "Curriculum Engines",
-          value: "Dynamic computation for WAEC/NECO 9-point secondary grading and Primary EYFS developmental mastery frameworks.",
+          label: "Curriculum & Grade Engines",
+          value: "Custom dynamic computation engines for WAEC/NECO secondary scale and Primary developmental mastery criteria.",
         }
       ],
-      tech: ["Next.js 16 (App Router)", "TypeScript", "Supabase", "PostgreSQL RLS", "IndexedDB", "Paystack", "Turbopack"],
+      tech: ["Next.js 16 (App Router)", "TypeScript", "Supabase", "PostgreSQL RLS", "IndexedDB", "Paystack"],
       links: [
         { label: "Landing Platform", href: "https://www.ngsims.com.ng", primary: true },
         { label: "Live Portal (app.ngsims)", href: "https://app.ngsims.com.ng", primary: false },
         { label: "Demo Tenant Instance", href: "https://dapowillis.ngsims.com.ng", primary: false },
       ],
       metrics: [
-        { label: "Capacity Target", val: "100–500+ Schools" },
-        { label: "Financing Backed", val: "Lotus & Sterling Banks" },
-        { label: "Architecture", val: "Zero-Trust RLS" },
+        { label: "Architecture", val: "Subdomain RLS" },
+        { label: "Resiliency", val: "Offline IndexedDB" },
+        { label: "Billing", val: "Paystack Integrated" },
+      ]
+    },
+    {
+      id: "presence-pilot",
+      title: "Presence Pilot",
+      badge: "Stage 02 · Presence Intelligence",
+      subtitle: "Automated Attendance Verification & Institutional Check-in Platform",
+      pitch: "A dedicated attendance and activity tracking platform designed for rapid daily check-ins, automated alerts, and detailed student presence analytics.",
+      deepDive: [
+        {
+          label: "Real-Time Check-In Tracking",
+          value: "Streamlined operational flows for fast attendance logging across classrooms, preventing bottlenecks during morning rush periods.",
+        },
+        {
+          label: "Verification & Audit Trails",
+          value: "Immutable timestamps and activity records providing reliable attendance analytics for administrators and parents.",
+        },
+        {
+          label: "Automated Notification Pipeline",
+          value: "Triggers instant alerts and attendance summary digests for guardians and institutional leadership.",
+        }
+      ],
+      tech: ["React", "TypeScript", "Node.js", "PostgreSQL", "REST APIs"],
+      links: [
+        { label: "Explore Platform Details", href: "#contact", primary: true },
+      ],
+      metrics: [
+        { label: "Focus", val: "Attendance Automation" },
+        { label: "Audit Accuracy", val: "100% Timestamped" },
+        { label: "Status", val: "Active Development" },
       ]
     },
     {
       id: "sonar",
       title: "Sonar",
-      badge: "Stage 02 · Developer Tools",
-      subtitle: "Privacy-Centric Natural Language Codebase Search Engine",
-      pitch: "A fast, offline-first command-line utility for navigating massive codebases using natural semantic queries without sending telemetry to external clouds.",
+      badge: "Stage 03 · Developer Tools",
+      subtitle: "Privacy-Centric Natural Language Codebase Search CLI",
+      pitch: "A fast, offline command-line tool for semantic exploration across massive codebases without sending source code to external servers.",
       deepDive: [
         {
-          label: "Zero-Cloud Privacy",
-          value: "Runs 100% locally on user machine with zero external network queries, keeping proprietary code secure.",
+          label: "100% Local & Private",
+          value: "Runs entirely on-device with zero telemetry or network calls, keeping proprietary source code secure.",
         },
         {
           label: "TF-IDF Vectorization",
-          value: "Custom vector scoring and term frequency heuristics tailored for source code AST tokens and syntax patterns.",
-        },
-        {
-          label: "Ergonomic CLI",
-          value: "Instant interactive terminal outputs with color-coded context snippets and line indexing.",
+          value: "Custom ranking algorithms scoring keyword proximity and syntax semantics across directories.",
         }
       ],
       tech: ["Python", "TF-IDF Vectorization", "NLP", "CLI"],
@@ -70,51 +96,51 @@ const InteractiveJourney = () => {
         { label: "View Source on GitHub", href: "https://github.com/sxmuel-py/sonar", primary: true },
       ],
       metrics: [
-        { label: "Network Access", val: "0% Offline" },
-        { label: "Indexing Speed", val: "Sub-second" },
+        { label: "Network", val: "0% Offline" },
+        { label: "Search Mode", val: "Semantic / TF-IDF" },
         { label: "Telemetry", val: "None" },
       ]
     },
     {
       id: "oculus",
       title: "Oculus",
-      badge: "Stage 03 · Applied Machine Perception",
-      subtitle: "Local Computer Vision & Automated Content Inspection Utility",
-      pitch: "Local-first media moderation toolkit leveraging Haar Cascades and segmented color spaces for sensitive asset protection.",
+      badge: "Stage 04 · Computer Vision",
+      subtitle: "Edge Content Inspection & Moderation Utility",
+      pitch: "A local-first computer vision utility utilizing Haar Cascades and segmented color spaces for sensitive asset inspection.",
       deepDive: [
         {
-          label: "Edge Execution",
-          value: "Performs media filtering on-device without cloud API latency or third-party image leakage risks.",
+          label: "Local-First Analysis",
+          value: "Executes media scanning directly on the client machine with zero cloud vision API dependencies.",
         },
         {
-          label: "Computer Vision Heuristics",
-          value: "Optimized skin-tone color space thresholds combined with feature cascades for rapid automated detection.",
+          label: "Feature Segmentation",
+          value: "Combines localized skin-tone thresholds and Haar feature classification for quick heuristics.",
         }
       ],
-      tech: ["Python", "OpenCV", "Haar Cascade", "Computer Vision"],
+      tech: ["Python", "OpenCV", "Haar Cascades", "Computer Vision"],
       links: [
         { label: "View Source on GitHub", href: "https://github.com/sxmuel-py/oculus", primary: true },
       ],
       metrics: [
-        { label: "Mode", val: "Edge / Local" },
-        { label: "Engine", val: "OpenCV Core" },
-        { label: "Latency", val: "Real-time" },
+        { label: "Processing", val: "Local Device" },
+        { label: "Engine", val: "OpenCV" },
+        { label: "Cloud Dependency", val: "Zero" },
       ]
     },
     {
       id: "security",
       title: "Security & Penetration Toolkit",
-      badge: "Stage 04 · Defensive Systems",
-      subtitle: "Offensive Reconnaissance & Multi-Tenant Boundary Auditing Matrix",
-      pitch: "A dedicated toolkit of scripts designed to systematically verify that multi-tenant isolation, authorization barriers, and session cookies cannot be bypassed.",
+      badge: "Stage 05 · Defensive Systems",
+      subtitle: "Reconnaissance & Authorization Boundary Auditing Scripts",
+      pitch: "A practical suite of automated scripts for validating authorization boundaries, IDOR vulnerabilities, and RLS policies.",
       deepDive: [
         {
-          label: "RLS Automated Verification",
-          value: "Custom test harnesses simulating malicious tenant requests to ensure PostgreSQL policies reject cross-tenant reads.",
+          label: "Boundary Verification",
+          value: "Simulates tenant switching and privileged queries to verify that database-level policies hold under stress.",
         },
         {
-          label: "IDOR & Access Matrix",
-          value: "Automated endpoint enumeration testing role escalation and privilege boundaries across REST and RPC surfaces.",
+          label: "Access Control Audits",
+          value: "Tests REST endpoints and cookie sessions for proper role enforcement and tampering defenses.",
         }
       ],
       tech: ["Python", "Bash", "OSINT", "Network Security", "PostgreSQL Auditing"],
@@ -122,9 +148,9 @@ const InteractiveJourney = () => {
         { label: "Explore Pentest Scripts", href: "https://github.com/sxmuel-py/my-pentest-scripts", primary: true },
       ],
       metrics: [
-        { label: "Vector", val: "Zero-Trust RBAC" },
-        { label: "Audits", val: "Continuous" },
-        { label: "Focus", val: "Tenancy Boundaries" },
+        { label: "Audits", val: "RLS & RBAC" },
+        { label: "Scope", val: "Access Boundaries" },
+        { label: "Tooling", val: "Python + Bash" },
       ]
     }
   ];
@@ -133,31 +159,31 @@ const InteractiveJourney = () => {
 
   return (
     <section id="journey" style={{
-      padding: "120px 24px",
+      padding: "100px 24px",
       maxWidth: "1200px",
       margin: "0 auto",
       position: "relative",
     }}>
       {/* Header */}
-      <div style={{ textAlign: "center", marginBottom: "56px" }}>
+      <div style={{ textAlign: "center", marginBottom: "48px" }}>
         <div className="apple-badge" style={{ display: "inline-block", marginBottom: "14px" }}>
-          Interactive Case Studies
+          Selected Projects
         </div>
-        <h2 className="apple-headline" style={{ fontSize: "clamp(34px, 5vw, 64px)", marginBottom: "16px" }}>
-          Step inside the architecture.
+        <h2 className="apple-headline" style={{ fontSize: "clamp(32px, 5vw, 56px)", marginBottom: "14px" }}>
+          Interactive project walkthrough.
         </h2>
-        <p className="apple-subheadline" style={{ fontSize: "18px", maxWidth: "620px", margin: "0 auto" }}>
-          An interactive walkthrough of the products, security frameworks, and developer tools I've engineered.
+        <p className="apple-subheadline" style={{ fontSize: "17px", maxWidth: "620px", margin: "0 auto" }}>
+          Explore the systems, developer tools, and architectures I've built.
         </p>
 
-        {/* Apple Segmented Stage Switcher */}
+        {/* Stage Selector Tabs */}
         <div style={{
           display: "inline-flex",
           padding: "6px",
           background: "rgba(255, 255, 255, 0.05)",
           border: "1px solid rgba(255, 255, 255, 0.08)",
           borderRadius: "999px",
-          marginTop: "36px",
+          marginTop: "32px",
           gap: "4px",
           flexWrap: "wrap",
           justifyContent: "center",
@@ -174,9 +200,9 @@ const InteractiveJourney = () => {
         </div>
       </div>
 
-      {/* Main Apple Spatial Card for Active Stage */}
+      {/* Main Glass Card */}
       <div className="apple-glass" style={{
-        padding: "clamp(32px, 5vw, 64px)",
+        padding: "clamp(28px, 5vw, 56px)",
         position: "relative",
         overflow: "hidden",
       }}>
@@ -188,8 +214,10 @@ const InteractiveJourney = () => {
           width: "500px",
           height: "500px",
           background: activeStage === 0
-            ? "radial-gradient(circle, rgba(41, 151, 255, 0.15) 0%, transparent 70%)"
-            : "radial-gradient(circle, rgba(94, 92, 230, 0.15) 0%, transparent 70%)",
+            ? "radial-gradient(circle, rgba(41, 151, 255, 0.12) 0%, transparent 70%)"
+            : activeStage === 1
+            ? "radial-gradient(circle, rgba(48, 209, 88, 0.12) 0%, transparent 70%)"
+            : "radial-gradient(circle, rgba(94, 92, 230, 0.12) 0%, transparent 70%)",
           pointerEvents: "none",
         }} />
 
@@ -200,7 +228,7 @@ const InteractiveJourney = () => {
           justifyContent: "space-between",
           alignItems: "center",
           gap: "16px",
-          marginBottom: "28px",
+          marginBottom: "24px",
           position: "relative",
           zIndex: 2,
         }}>
@@ -217,19 +245,19 @@ const InteractiveJourney = () => {
             fontFamily: "var(--font-mono)",
           }}>
             <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#30d158" }} />
-            VERIFIED PRODUCTION ARCHITECTURE
+            ACTIVE DEPLOYMENT / CODEBASE
           </div>
         </div>
 
         {/* Title & Pitch */}
-        <div style={{ position: "relative", zIndex: 2, marginBottom: "36px" }}>
-          <h3 className="apple-headline" style={{ fontSize: "clamp(30px, 4vw, 52px)", marginBottom: "12px" }}>
+        <div style={{ position: "relative", zIndex: 2, marginBottom: "32px" }}>
+          <h3 className="apple-headline" style={{ fontSize: "clamp(28px, 4vw, 46px)", marginBottom: "10px" }}>
             {current.title}
           </h3>
-          <p style={{ fontSize: "19px", color: "var(--accent-apple)", fontWeight: "500", marginBottom: "16px" }}>
+          <p style={{ fontSize: "18px", color: "var(--accent-apple)", fontWeight: "500", marginBottom: "14px" }}>
             {current.subtitle}
           </p>
-          <p style={{ fontSize: "16.5px", color: "var(--text-secondary)", maxWidth: "880px", lineHeight: "1.65" }}>
+          <p style={{ fontSize: "16px", color: "var(--text-secondary)", maxWidth: "860px", lineHeight: "1.6" }}>
             {current.pitch}
           </p>
         </div>
@@ -237,58 +265,58 @@ const InteractiveJourney = () => {
         {/* Metrics Pill Grid */}
         <div style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-          gap: "16px",
-          marginBottom: "44px",
+          gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+          gap: "14px",
+          marginBottom: "38px",
           position: "relative",
           zIndex: 2,
         }}>
           {current.metrics.map((m, i) => (
             <div key={i} style={{
-              padding: "16px 20px",
-              borderRadius: "18px",
+              padding: "14px 18px",
+              borderRadius: "16px",
               background: "rgba(255, 255, 255, 0.03)",
               border: "1px solid rgba(255, 255, 255, 0.06)",
             }}>
               <div style={{ fontSize: "11px", color: "var(--text-tertiary)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "4px" }}>
                 {m.label}
               </div>
-              <div style={{ fontSize: "17px", fontWeight: "600", color: "var(--text-primary)" }}>
+              <div style={{ fontSize: "16px", fontWeight: "600", color: "var(--text-primary)" }}>
                 {m.val}
               </div>
             </div>
           ))}
         </div>
 
-        {/* Deep Dive Engineering Breakdown */}
+        {/* Deep Dive Breakdown */}
         <div style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-          gap: "20px",
-          marginBottom: "44px",
+          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+          gap: "18px",
+          marginBottom: "38px",
           position: "relative",
           zIndex: 2,
         }}>
           {current.deepDive.map((item, idx) => (
             <div key={idx} style={{
-              padding: "22px",
-              borderRadius: "20px",
+              padding: "20px",
+              borderRadius: "18px",
               background: "rgba(255, 255, 255, 0.02)",
               border: "1px solid rgba(255, 255, 255, 0.05)",
             }}>
               <div style={{
-                fontSize: "14.5px",
+                fontSize: "14px",
                 fontWeight: "600",
                 color: "#ffffff",
-                marginBottom: "8px",
+                marginBottom: "6px",
                 display: "flex",
                 alignItems: "center",
                 gap: "8px",
               }}>
-                <CheckCircle2 size={16} color="#2997ff" />
+                <CheckCircle2 size={15} color="#2997ff" />
                 {item.label}
               </div>
-              <div style={{ fontSize: "13.5px", color: "var(--text-secondary)", lineHeight: "1.55" }}>
+              <div style={{ fontSize: "13px", color: "var(--text-secondary)", lineHeight: "1.5" }}>
                 {item.value}
               </div>
             </div>
@@ -301,8 +329,8 @@ const InteractiveJourney = () => {
           flexWrap: "wrap",
           justifyContent: "space-between",
           alignItems: "center",
-          gap: "24px",
-          paddingTop: "28px",
+          gap: "20px",
+          paddingTop: "24px",
           borderTop: "1px solid rgba(255, 255, 255, 0.08)",
           position: "relative",
           zIndex: 2,
@@ -310,11 +338,11 @@ const InteractiveJourney = () => {
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
             {current.tech.map((t) => (
               <span key={t} style={{
-                padding: "6px 12px",
+                padding: "5px 10px",
                 borderRadius: "8px",
                 background: "rgba(255, 255, 255, 0.04)",
                 border: "1px solid rgba(255, 255, 255, 0.08)",
-                fontSize: "12px",
+                fontSize: "11.5px",
                 color: "var(--text-secondary)",
                 fontFamily: "var(--font-mono)",
               }}>
@@ -323,7 +351,7 @@ const InteractiveJourney = () => {
             ))}
           </div>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
             {current.links.map((link, i) => (
               <a
                 key={i}
@@ -333,7 +361,7 @@ const InteractiveJourney = () => {
                 className={link.primary ? "apple-btn-primary" : "apple-btn-secondary"}
               >
                 <span>{link.label}</span>
-                <ArrowUpRight size={15} />
+                <ArrowUpRight size={14} />
               </a>
             ))}
           </div>

@@ -1,9 +1,14 @@
 import React from 'react';
-import { ShieldCheck, Award, Server, Layers, Cpu, CheckCircle } from 'lucide-react';
+import { ShieldCheck, Award, Server, Layers, Cpu, CheckCircle, Terminal, Lock } from 'lucide-react';
 
 const About = () => {
   return (
-    <section id="about" style={{ padding: "120px 8vw", maxWidth: "1400px", margin: "0 auto" }}>
+    <section id="about" style={{
+      padding: "130px 8vw",
+      maxWidth: "1400px",
+      margin: "0 auto",
+      position: "relative",
+    }}>
       <div style={{
         display: "grid",
         gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
@@ -12,115 +17,92 @@ const About = () => {
       }}>
         {/* Left Column: Narrative */}
         <div>
-          <div className="stag r">Philosophy & Background</div>
+          <div className="stag r">Engineering Philosophy &amp; Core Vector</div>
           <h2 className="sh r">
             Building software that survives<br />
-            <em>real-world adversary & network conditions.</em>
+            <em>real-world adversary &amp; offline conditions.</em>
           </h2>
 
-          <div className="abody r" style={{
+          <div className="r" style={{
             fontSize: "17.5px",
             lineHeight: "1.75",
-            color: "var(--text-muted)",
+            color: "rgba(226, 232, 240, 0.78)",
             display: "flex",
             flexDirection: "column",
-            gap: "20px",
+            gap: "22px",
           }}>
             <p>
-              I am <strong>Samuel Olatidoye</strong>, a Systems Architect, Cybersecurity Specialist, and Founder of <strong style={{ color: "var(--text)" }}>NG SIMS</strong>. My career operates at the boundary where clean product engineering meets adversarial threat modeling.
+              I am <strong style={{ color: "#ffffff" }}>Samuel Olatidoye</strong>, a Systems Architect, Cybersecurity Specialist, and Founder of <strong style={{ color: "#38bdf8" }}>NG SIMS</strong>. My engineering operates at the intersection of creative systems design, deep threat modeling, and high-performance engineering.
             </p>
             <p>
-              In African emerging markets, software cannot assume 100% constant power, uninterrupted fiber connectivity, or perfectly trained administrative users. I engineer platforms that are <em>natively partitioned</em>, <em>offline-first</em>, and <em>resilient to administrator compromise</em>.
+              In African institutional landscapes, software cannot afford the luxury of assuming uninterrupted high-speed internet, continuous power, or perfect administrative vigilance. I build systems that are <em style={{ color: "#38bdf8" }}>natively isolated</em>, <em style={{ color: "#818cf8" }}>offline-first with IndexedDB mutation queues</em>, and <em style={{ color: "#34d399" }}>resilient to administrator-level breach attempts</em>.
             </p>
             <p>
-              From architecting multi-tenant databases with immutable Postgres triggers and PGlite automated RLS test suites to engineering zero-trust access control across educational and enterprise infrastructures, I prioritize system integrity above hype.
+              Whether deploying automated PostgreSQL row-level security test runners, engineering zero-trust access control for enterprise campus networks, or crafting high-performance creative developer experiences, I value mathematical correctness and durability above superficial hype.
             </p>
           </div>
         </div>
 
-        {/* Right Column: Key Credentials Card */}
-        <div className="r" style={{
-          background: "var(--bg-card)",
-          borderRadius: "24px",
-          padding: "44px",
+        {/* Right Column: Credentials & Pillars Card */}
+        <div className="r glass-panel" style={{
+          padding: "44px 38px",
           display: "flex",
           flexDirection: "column",
           gap: "28px",
-          border: "1px solid var(--border)",
-          boxShadow: "var(--shadow-md)",
+          border: "1px solid rgba(56, 189, 248, 0.2)",
+          background: "linear-gradient(145deg, rgba(14, 19, 36, 0.8) 0%, rgba(8, 11, 20, 0.9) 100%)",
         }}>
           <div>
             <div style={{
               fontFamily: "var(--font-mono)",
-              fontSize: "12px",
+              fontSize: "11px",
               fontWeight: "600",
-              color: "var(--accent)",
-              letterSpacing: "0.08em",
+              color: "#38bdf8",
+              letterSpacing: "0.1em",
               textTransform: "uppercase",
               marginBottom: "8px",
             }}>
-              ACADEMIC FOUNDATION
+              // ACADEMIC FOUNDATION
             </div>
-            <div style={{ fontSize: "20px", fontWeight: "700", color: "var(--text)", letterSpacing: "-0.01em" }}>
+            <div style={{ fontSize: "21px", fontWeight: "700", color: "#ffffff", letterSpacing: "-0.01em", fontFamily: "var(--font-display)" }}>
               B.Sc. Computer Science
             </div>
-            <div style={{ fontSize: "14.5px", color: "var(--text-muted)", marginTop: "2px" }}>
+            <div style={{ fontSize: "14px", color: "var(--text-muted)", marginTop: "4px" }}>
               Caleb University · Class of 2024
             </div>
           </div>
 
-          <div style={{ height: "1px", background: "var(--border)" }} />
+          <div style={{ height: "1px", background: "rgba(255, 255, 255, 0.08)" }} />
 
           <div>
             <div style={{
               fontFamily: "var(--font-mono)",
-              fontSize: "12px",
+              fontSize: "11px",
               fontWeight: "600",
-              color: "var(--accent)",
-              letterSpacing: "0.08em",
+              color: "#818cf8",
+              letterSpacing: "0.1em",
               textTransform: "uppercase",
-              marginBottom: "8px",
+              marginBottom: "12px",
             }}>
-              ENGINEERING DISCIPLINES
+              // CORE ARCHITECTURAL PILLARS
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "12px" }}>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
               {[
-                "Multi-Tenant PostgreSQL Row-Level Security (RLS)",
-                "Full-Stack Next.js 16 (App Router & Server Actions)",
-                "Offline-First Mutation Queues with IndexedDB",
-                "Adversary Simulation & Vulnerability Remediation",
-                "Enterprise Identity & Access Management (RBAC)",
-              ].map((item, idx) => (
-                <div key={idx} style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  fontSize: "14px",
-                  color: "var(--text-muted)",
-                }}>
-                  <CheckCircle size={15} color="var(--accent)" style={{ shrink: 0 }} />
-                  <span>{item}</span>
+                { title: "Immutable Multi-Tenancy", desc: "No reliance on application-layer filters. Triggers and RLS enforce boundary isolation in the database engine." },
+                { title: "Offline-First Resiliency", desc: "IndexedDB client mutation queues with background sync ensure zero operational downtime during blackouts." },
+                { title: "Defensive Offensive Security", desc: "Proactive penetration testing, session hijacking prevention, and RBAC privilege separation." },
+              ].map((p, i) => (
+                <div key={i} style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+                  <div style={{ marginTop: "4px", color: "#34d399" }}>
+                    <CheckCircle size={16} />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: "14.5px", fontWeight: "600", color: "#f8fafc" }}>{p.title}</div>
+                    <div style={{ fontSize: "13px", color: "rgba(226, 232, 240, 0.65)", lineHeight: "1.5", marginTop: "2px" }}>{p.desc}</div>
+                  </div>
                 </div>
               ))}
-            </div>
-          </div>
-
-          <div style={{ height: "1px", background: "var(--border)" }} />
-
-          <div>
-            <div style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "12px",
-              fontWeight: "600",
-              color: "var(--accent)",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              marginBottom: "8px",
-            }}>
-              CURRENT INITIATIVE
-            </div>
-            <div style={{ fontSize: "14.5px", color: "var(--text-muted)", lineHeight: "1.6" }}>
-              Scaling <strong style={{ color: "var(--text)" }}>NG SIMS</strong> nationwide across Lagos, Abuja, Ibadan, Kano, and Asaba in institutional partnership with XANDA Technologies and Lotus/Sterling Bank financing.
             </div>
           </div>
         </div>

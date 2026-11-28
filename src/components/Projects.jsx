@@ -1,17 +1,27 @@
-import React from 'react';
-import { ArrowUpRight, Github, ExternalLink, ShieldCheck, Database, Layers, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowUpRight, Github, ExternalLink, ShieldCheck, Database, Layers, Sparkles, Terminal, Cpu, Lock } from 'lucide-react';
 
 const Projects = () => {
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setMousePos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  };
+
   const flagship = {
-    tag: "Flagship Startup · Live in Production",
-    title: "NG SIMS — School Information Management System",
-    subtitle: "Enterprise Multi-Tenant EdTech Platform for Nigerian Primary & Secondary Institutions",
-    desc: "A mission-critical school operating system engineered for Nigerian institutional realities. Features subdomain-per-school multi-tenancy, immutable Postgres trigger isolation across 29 tables, offline-first IndexedDB score/attendance synchronization, dynamic WAEC and Primary Mastery grading engines, and automated Paystack settlement.",
+    tag: "FLAGSHIP PRODUCT · LIVE PRODUCTION",
+    title: "NG SIMS",
+    subtitle: "Enterprise Multi-Tenant School Information Management System",
+    desc: "A mission-critical school operating system engineered for institutional realities in emerging markets. Features dynamic subdomain isolation, offline-first IndexedDB score/attendance synchronization with conflict-free background resolution, automated Paystack payment disbursement, and banking-grade security backed by Lotus & Sterling Bank financing.",
     metrics: [
       { label: "Target Capacity", val: "100–500+ Schools" },
-      { label: "Financing Backed", val: "Lotus & Sterling Banks" },
+      { label: "Financing Partner", val: "Lotus & Sterling Bank" },
       { label: "Architecture", val: "Next.js 16 + Supabase" },
-      { label: "Tenant Isolation", val: "PGlite RLS Verified" }
+      { label: "Security & Isolation", val: "PG RLS & Immutable Triggers" }
     ],
     tech: ["Next.js 16 (App Router)", "TypeScript", "Supabase", "PostgreSQL RLS", "IndexedDB", "Paystack", "Turbopack"],
     liveLink: "https://www.ngsims.com.ng",
@@ -19,256 +29,387 @@ const Projects = () => {
     demoLink: "https://dapowillis.ngsims.com.ng"
   };
 
-  const otherProjects = [
+  const secondaryProjects = [
     {
-      tag: "Python · CLI · NLP",
+      id: "sonar",
+      tag: "CLI · NLP · SEARCH",
       title: "Sonar",
-      desc: "A privacy-centric command-line tool for natural language codebase search. Built with TF-IDF vectorization and custom ranking algorithms for instant, offline local code exploration without external dependencies.",
-      tech: ["Python", "TF-IDF Vectorization", "NLP", "CLI Tools"],
-      github: "https://github.com/sxmuel-py/sonar"
+      desc: "A privacy-centric command-line tool for natural language codebase discovery. Uses custom TF-IDF vectorization and scoring algorithms to allow offline, zero-network code search across massive repositories without telemetry.",
+      tech: ["Python", "TF-IDF Vectorization", "NLP", "CLI"],
+      github: "https://github.com/sxmuel-py/sonar",
+      icon: Terminal,
+      accent: "#38bdf8",
+      colSpan: "col-span-12 md:col-span-6",
     },
     {
-      tag: "Python · Computer Vision",
+      id: "oculus",
+      tag: "COMPUTER VISION · HEURISTICS",
       title: "Oculus",
-      desc: "An offline computer vision utility for automated content moderation. Utilizes local skin-tone heuristics, color space segmentation, and Haar Cascade detection for secure, local-first media analysis.",
-      tech: ["Python", "OpenCV", "Haar Cascade", "Computer Vision"],
-      github: "https://github.com/sxmuel-py/oculus"
+      desc: "An offline, local-first computer vision utility designed for automated media moderation and content inspection. Implements Haar Cascades and custom color space segmentation to run entirely locally without cloud vision APIs.",
+      tech: ["Python", "OpenCV", "Haar Cascades", "Computer Vision"],
+      github: "https://github.com/sxmuel-py/oculus",
+      icon: Cpu,
+      accent: "#818cf8",
+      colSpan: "col-span-12 md:col-span-6",
     },
     {
-      tag: "Cybersecurity · Pentesting",
+      id: "pentest",
+      tag: "CYBERSECURITY · RECON MATRIX",
       title: "Offensive Security & Recon Toolkit",
-      desc: "A specialized suite of automated penetration testing and reconnaissance scripts designed for identity protection audits, network mapping, active enumeration, and vulnerability verification.",
-      tech: ["Python", "Bash", "Network Security", "OSINT", "Automation"],
-      github: "https://github.com/sxmuel-py/my-pentest-scripts"
+      desc: "A hardened suite of penetration testing, automated recon, and boundary verification scripts. Built for multi-tenant isolation testing, identity integrity verification, and network attack-surface enumeration.",
+      tech: ["Python", "Bash", "OSINT", "Network Security", "RLS Auditing"],
+      github: "https://github.com/sxmuel-py/my-pentest-scripts",
+      icon: Lock,
+      accent: "#a855f7",
+      colSpan: "col-span-12 md:col-span-6",
     },
     {
-      tag: "Full-Stack · Enterprise",
-      title: "Enterprise Helpdesk & Operations Portal",
-      desc: "A centralized operational helpdesk tailored for educational and institutional teams, featuring SLA resolution tracking, asset allocation, and role-based staff ticketing.",
+      id: "ops-portal",
+      tag: "ENTERPRISE SYSTEMS · SLA",
+      title: "Enterprise Operations & Asset Portal",
+      desc: "A full-scale internal enterprise service desk and asset tracker designed for educational institutions. Provides role-based ticketing, hardware lifecycle tracking, and SLA escalation workflows.",
       tech: ["React", "TypeScript", "Node.js", "REST APIs", "M365"],
-      github: "https://github.com/sxmuel-py"
+      github: "https://github.com/sxmuel-py",
+      icon: Layers,
+      accent: "#34d399",
+      colSpan: "col-span-12 md:col-span-6",
     }
   ];
 
   return (
-    <section id="projects" style={{ padding: "120px 8vw", maxWidth: "1400px", margin: "0 auto" }}>
+    <section id="projects" style={{
+      padding: "140px 8vw",
+      maxWidth: "1400px",
+      margin: "0 auto",
+      position: "relative",
+    }}>
       {/* Section Header */}
-      <div style={{ marginBottom: "64px" }}>
-        <div className="stag r">Featured Work</div>
+      <div style={{ marginBottom: "70px" }}>
+        <div className="stag r">Engineered Deployments</div>
         <h2 className="sh r">
-          Architecting solutions across<br />
-          <em>high-scale systems & security.</em>
+          Selected works in<br />
+          <em>high-scale architecture &amp; security.</em>
         </h2>
         <p className="r" style={{
-          fontSize: "17.5px",
-          color: "var(--text-muted)",
-          maxWidth: "720px",
+          fontSize: "18px",
+          color: "rgba(226, 232, 240, 0.75)",
+          maxWidth: "760px",
           lineHeight: "1.65",
         }}>
-          Every project reflects a security-first engineering mindset: clean abstractions, zero unnecessary bloat, and resilience against real-world failures.
+          Every platform built adheres to strict architectural principles: immutable multi-tenant isolation, resilience against offline conditions, and zero security compromises.
         </p>
       </div>
 
-      {/* 1. Flagship Showcase Card: NG SIMS */}
-      <div className="r" style={{
-        background: "var(--bg-card)",
-        borderRadius: "28px",
-        border: "1px solid var(--border-strong)",
-        padding: "clamp(32px, 5vw, 64px)",
-        boxShadow: "var(--shadow-md)",
-        position: "relative",
-        overflow: "hidden",
-        marginBottom: "48px",
-      }}>
-        {/* Subtle accent glow */}
+      {/* 1. Flagship Bento Hero Card: NG SIMS */}
+      <div
+        className="r spotlight-card"
+        onMouseMove={handleMouseMove}
+        style={{
+          padding: "clamp(32px, 5vw, 64px)",
+          marginBottom: "36px",
+          border: "1px solid rgba(56, 189, 248, 0.25)",
+          background: "linear-gradient(145deg, rgba(14, 19, 36, 0.85) 0%, rgba(8, 11, 20, 0.95) 100%)",
+          boxShadow: "0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px -10px rgba(56, 189, 248, 0.2)",
+        }}
+      >
+        {/* Glow spotlight follower */}
         <div style={{
           position: "absolute",
-          top: "-120px",
-          right: "-120px",
-          width: "360px",
-          height: "360px",
-          borderRadius: "50%",
-          background: "radial-gradient(circle, var(--glow) 0%, transparent 70%)",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
           pointerEvents: "none",
+          background: `radial-gradient(600px circle at ${mousePos.x}px ${mousePos.y}px, rgba(56, 189, 248, 0.12), transparent 80%)`,
         }} />
 
-        <div style={{ position: "relative", zIndex: 1 }}>
+        <div style={{ position: "relative", zIndex: 2 }}>
+          {/* Top Tag & Status */}
           <div style={{
-            display: "inline-flex",
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
             alignItems: "center",
-            gap: "8px",
-            padding: "6px 14px",
-            borderRadius: "9999px",
-            background: "var(--accent-light)",
-            color: "var(--accent)",
-            fontSize: "12.5px",
-            fontWeight: "600",
-            marginBottom: "20px",
-            fontFamily: "var(--font-mono)",
-            letterSpacing: "0.04em",
+            gap: "14px",
+            marginBottom: "28px",
           }}>
-            <Sparkles size={14} /> {flagship.tag}
+            <div style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              padding: "6px 14px",
+              borderRadius: "999px",
+              background: "rgba(56, 189, 248, 0.15)",
+              border: "1px solid rgba(56, 189, 248, 0.35)",
+              fontFamily: "var(--font-mono)",
+              fontSize: "11px",
+              fontWeight: "600",
+              color: "#38bdf8",
+              letterSpacing: "0.08em",
+            }}>
+              <Sparkles size={13} />
+              {flagship.tag}
+            </div>
+
+            <div style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              fontFamily: "var(--font-mono)",
+              fontSize: "12px",
+              color: "#34d399",
+            }}>
+              <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#34d399", boxShadow: "0 0 10px #34d399" }} />
+              PILOTING WITH NIGERIAN INSTITUTIONS
+            </div>
           </div>
 
+          {/* Title & Subtitle */}
           <h3 style={{
-            fontSize: "clamp(28px, 4vw, 44px)",
+            fontFamily: "var(--font-display)",
+            fontSize: "clamp(32px, 4.5vw, 56px)",
             fontWeight: "800",
-            color: "var(--text)",
             letterSpacing: "-0.03em",
-            marginBottom: "8px",
-            lineHeight: "1.15",
+            color: "#ffffff",
+            marginBottom: "12px",
+            lineHeight: "1.1",
           }}>
             {flagship.title}
           </h3>
-
-          <div style={{
-            fontSize: "17px",
-            fontWeight: "600",
-            color: "var(--accent)",
+          <p style={{
+            fontSize: "18px",
+            fontWeight: "500",
+            color: "#38bdf8",
             marginBottom: "20px",
           }}>
             {flagship.subtitle}
-          </div>
+          </p>
 
           <p style={{
-            fontSize: "16.5px",
-            lineHeight: "1.7",
-            color: "var(--text-muted)",
+            fontSize: "16px",
+            color: "rgba(226, 232, 240, 0.8)",
+            lineHeight: "1.75",
             maxWidth: "940px",
-            marginBottom: "36px",
+            marginBottom: "40px",
           }}>
             {flagship.desc}
           </p>
 
-          {/* Metric Grid */}
+          {/* Key Architectural Metrics Grid */}
           <div style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-            gap: "20px",
-            padding: "24px",
-            borderRadius: "16px",
-            background: "var(--bg-subtle)",
-            border: "1px solid var(--border)",
-            marginBottom: "36px",
+            gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
+            gap: "18px",
+            marginBottom: "40px",
           }}>
-            {flagship.metrics.map((m, mi) => (
-              <div key={mi}>
-                <div style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: "500", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+            {flagship.metrics.map((m, i) => (
+              <div key={i} style={{
+                padding: "18px 22px",
+                borderRadius: "16px",
+                background: "rgba(10, 14, 26, 0.6)",
+                border: "1px solid rgba(255, 255, 255, 0.08)",
+              }}>
+                <div style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "11px",
+                  color: "var(--text-dim)",
+                  letterSpacing: "0.05em",
+                  marginBottom: "6px",
+                }}>
                   {m.label}
                 </div>
-                <div style={{ fontSize: "17px", fontWeight: "700", color: "var(--text)", marginTop: "4px" }}>
+                <div style={{
+                  fontSize: "16px",
+                  fontWeight: "700",
+                  color: "#f8fafc",
+                  fontFamily: "var(--font-display)",
+                }}>
                   {m.val}
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Tech Stack Tags */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "40px" }}>
-            {flagship.tech.map((t, ti) => (
-              <span key={ti} className="pill" style={{ fontSize: "12px" }}>
-                {t}
-              </span>
-            ))}
-          </div>
+          {/* Tech Badges & Action Links */}
+          <div style={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "24px",
+            paddingTop: "24px",
+            borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+          }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+              {flagship.tech.map((t) => (
+                <span key={t} style={{
+                  padding: "5px 12px",
+                  borderRadius: "8px",
+                  background: "rgba(255, 255, 255, 0.05)",
+                  border: "1px solid rgba(255, 255, 255, 0.1)",
+                  fontSize: "12px",
+                  color: "#cbd5e1",
+                  fontFamily: "var(--font-mono)",
+                }}>
+                  {t}
+                </span>
+              ))}
+            </div>
 
-          {/* Links */}
-          <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center" }}>
-            <a href={flagship.liveLink} target="_blank" rel="noopener noreferrer" className="btn-a btn-accent">
-              Official Site <ExternalLink size={16} />
-            </a>
-            <a href={flagship.demoLink} target="_blank" rel="noopener noreferrer" className="btn-a btn-ghost">
-              Explore Live School Portal <ArrowUpRight size={16} />
-            </a>
-            <a href={flagship.appLink} target="_blank" rel="noopener noreferrer" className="btn-a btn-fill">
-              App Core <ExternalLink size={16} />
-            </a>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
+              <a
+                href={flagship.liveLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                <span>Landing Page</span>
+                <ExternalLink size={15} />
+              </a>
+              <a
+                href={flagship.appLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
+                <span>Live Portal (app.ngsims)</span>
+                <ExternalLink size={15} />
+              </a>
+              <a
+                href={flagship.demoLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
+                <span>Demo Tenant</span>
+                <ExternalLink size={15} />
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* 2. Secondary Projects Grid */}
+      {/* 2. Secondary Bento Grid Projects */}
       <div style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))",
-        gap: "32px",
+        gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
+        gap: "28px",
       }}>
-        {otherProjects.map((pj, i) => (
-          <div key={i} className="card-hover-effect r" style={{
-            padding: "36px",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-          }}>
-            <div>
-              <div style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "12px",
-                fontWeight: "600",
-                color: "var(--accent)",
-                textTransform: "uppercase",
-                letterSpacing: "0.05em",
-                marginBottom: "12px",
-              }}>
-                {pj.tag}
-              </div>
-
-              <h4 style={{
-                fontSize: "24px",
-                fontWeight: "700",
-                color: "var(--text)",
-                letterSpacing: "-0.02em",
-                marginBottom: "14px",
-              }}>
-                {pj.title}
-              </h4>
-
-              <p style={{
-                fontSize: "15px",
-                lineHeight: "1.65",
-                color: "var(--text-muted)",
-                marginBottom: "24px",
-              }}>
-                {pj.desc}
-              </p>
-            </div>
-
-            <div>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "24px" }}>
-                {pj.tech.map((t, ti) => (
-                  <span key={ti} style={{
-                    fontSize: "11.5px",
-                    fontWeight: "500",
-                    padding: "3px 8px",
-                    background: "var(--bg-subtle)",
-                    color: "var(--text-muted)",
-                    borderRadius: "6px",
-                    border: "1px solid var(--border)",
-                  }}>
-                    {t}
-                  </span>
-                ))}
-              </div>
-
-              <a
-                href={pj.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: "inline-flex",
+        {secondaryProjects.map((p) => {
+          const Icon = p.icon;
+          return (
+            <div
+              key={p.id}
+              className="r glass-panel"
+              style={{
+                padding: "36px 32px",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                {/* Header Icon + Tag */}
+                <div style={{
+                  display: "flex",
+                  justifyContent: "space-between",
                   alignItems: "center",
+                  marginBottom: "20px",
+                }}>
+                  <div style={{
+                    width: "44px",
+                    height: "44px",
+                    borderRadius: "12px",
+                    background: `rgba(${p.accent === '#38bdf8' ? '56, 189, 248' : p.accent === '#818cf8' ? '129, 140, 248' : p.accent === '#a855f7' ? '168, 85, 247' : '52, 211, 153'}, 0.15)`,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    border: `1px solid ${p.accent}40`,
+                  }}>
+                    <Icon size={22} color={p.accent} />
+                  </div>
+
+                  <span style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "11px",
+                    fontWeight: "600",
+                    color: p.accent,
+                    letterSpacing: "0.08em",
+                  }}>
+                    {p.tag}
+                  </span>
+                </div>
+
+                {/* Title & Desc */}
+                <h4 style={{
+                  fontFamily: "var(--font-display)",
+                  fontSize: "24px",
+                  fontWeight: "700",
+                  color: "#ffffff",
+                  marginBottom: "12px",
+                  letterSpacing: "-0.02em",
+                }}>
+                  {p.title}
+                </h4>
+
+                <p style={{
+                  fontSize: "14.5px",
+                  color: "rgba(226, 232, 240, 0.72)",
+                  lineHeight: "1.65",
+                  marginBottom: "28px",
+                }}>
+                  {p.desc}
+                </p>
+              </div>
+
+              {/* Footer Tech + Github link */}
+              <div>
+                <div style={{
+                  display: "flex",
+                  flexWrap: "wrap",
                   gap: "6px",
-                  fontSize: "13.5px",
-                  fontWeight: "600",
-                  color: "var(--accent)",
-                  textDecoration: "none",
-                }}
-              >
-                <Github size={15} /> View on GitHub <ArrowUpRight size={14} />
-              </a>
+                  marginBottom: "24px",
+                }}>
+                  {p.tech.map((t) => (
+                    <span key={t} style={{
+                      padding: "4px 10px",
+                      borderRadius: "6px",
+                      background: "rgba(255, 255, 255, 0.04)",
+                      border: "1px solid rgba(255, 255, 255, 0.08)",
+                      fontSize: "11.5px",
+                      color: "#94a3b8",
+                      fontFamily: "var(--font-mono)",
+                    }}>
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href={p.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    color: "#f8fafc",
+                    fontSize: "13px",
+                    fontWeight: "600",
+                    textDecoration: "none",
+                    transition: "color 0.2s ease",
+                  }}
+                  onMouseOver={(e) => e.currentTarget.style.color = p.accent}
+                  onMouseOut={(e) => e.currentTarget.style.color = "#f8fafc"}
+                >
+                  <Github size={16} />
+                  <span>View Source Repository</span>
+                  <ArrowUpRight size={14} />
+                </a>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

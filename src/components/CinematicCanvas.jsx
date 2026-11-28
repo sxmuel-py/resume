@@ -2,8 +2,9 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 /**
- * Cinematic 3D Scene with floating geometric crystalline nodes,
- * depth-attenuated ambient particle stars, and mouse-reactive parallax.
+ * Apple-grade Spatial Ambient Background.
+ * Subtly lit flowing organic particles and minimalist spatial horizon depth.
+ * Elegant, non-distracting, buttery 60fps.
  */
 const CinematicCanvas = () => {
   const canvasRef = useRef(null);
@@ -23,105 +24,63 @@ const CinematicCanvas = () => {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
-      60,
+      45,
       window.innerWidth / window.innerHeight,
       0.1,
       1000
     );
-    camera.position.z = 70;
+    camera.position.z = 90;
 
-    // --- 1. Starfield Particles ---
-    const count = 2400;
+    // Elegant, ultra-fine dust grid (like Apple VisionOS star mesh)
+    const count = 1200;
     const positions = new Float32Array(count * 3);
-    const colors = new Float32Array(count * 3);
-    const scales = new Float32Array(count);
-
-    const cyan = new THREE.Color(0x38bdf8);
-    const blue = new THREE.Color(0x6366f1);
-    const violet = new THREE.Color(0xa855f7);
-    const emerald = new THREE.Color(0x34d399);
-    const palette = [cyan, blue, violet, emerald];
+    const alphas = new Float32Array(count);
 
     for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 220;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 220;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 160;
-
-      const c = palette[Math.floor(Math.random() * palette.length)];
-      colors[i * 3] = c.r;
-      colors[i * 3 + 1] = c.g;
-      colors[i * 3 + 2] = c.b;
-
-      scales[i] = Math.random() * 0.8 + 0.2;
+      positions[i * 3] = (Math.random() - 0.5) * 180;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 180;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 120;
+      alphas[i] = Math.random() * 0.4 + 0.1;
     }
 
     const starGeo = new THREE.BufferGeometry();
     starGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    starGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
     const starMat = new THREE.PointsMaterial({
-      size: 0.35,
-      vertexColors: true,
+      size: 0.22,
+      color: 0x94a3b8,
       transparent: true,
-      opacity: 0.7,
+      opacity: 0.35,
       sizeAttenuation: true,
     });
 
-    const starPoints = new THREE.Points(starGeo, starMat);
-    scene.add(starPoints);
+    const points = new THREE.Points(starGeo, starMat);
+    scene.add(points);
 
-    // --- 2. Floating 3D Geometric Crystal Polyhedra ---
-    const shapes = [];
-    const geometries = [
-      new THREE.IcosahedronGeometry(14, 0),
-      new THREE.OctahedronGeometry(11, 0),
-      new THREE.DodecahedronGeometry(9, 0),
-      new THREE.TetrahedronGeometry(10, 0),
-      new THREE.IcosahedronGeometry(7, 1),
-    ];
+    // Subtle Apple Spatial Ring / Horizon Orb
+    const ringGeo = new THREE.TorusGeometry(32, 0.08, 16, 120);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0x2997ff,
+      transparent: true,
+      opacity: 0.12,
+    });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.rotation.x = Math.PI / 2.3;
+    ring.position.y = -10;
+    scene.add(ring);
 
-    const polyGroup = new THREE.Group();
-    scene.add(polyGroup);
+    // Second faint counter-ring
+    const ringGeo2 = new THREE.TorusGeometry(42, 0.05, 16, 120);
+    const ringMat2 = new THREE.MeshBasicMaterial({
+      color: 0x5e5ce6,
+      transparent: true,
+      opacity: 0.08,
+    });
+    const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
+    ring2.rotation.x = Math.PI / 2.1;
+    ring2.position.y = -12;
+    scene.add(ring2);
 
-    for (let i = 0; i < 7; i++) {
-      const geo = geometries[i % geometries.length];
-      const isHeroPoly = i === 0;
-
-      // Glow wireframe material
-      const mat = new THREE.MeshBasicMaterial({
-        color: isHeroPoly ? 0x60a5fa : i % 2 === 0 ? 0x818cf8 : 0x06b6d4,
-        wireframe: true,
-        transparent: true,
-        opacity: isHeroPoly ? 0.22 : 0.08 + Math.random() * 0.07,
-      });
-
-      const mesh = new THREE.Mesh(geo, mat);
-
-      if (isHeroPoly) {
-        mesh.position.set(24, 4, 15);
-      } else {
-        mesh.position.set(
-          (Math.random() - 0.5) * 140,
-          (Math.random() - 0.5) * 110,
-          (Math.random() - 0.5) * 60 - 10
-        );
-      }
-
-      mesh.userData = {
-        rx: (Math.random() - 0.5) * 0.003,
-        ry: (Math.random() - 0.5) * 0.004,
-        rz: (Math.random() - 0.5) * 0.002,
-        baseY: mesh.position.y,
-        floatSpeed: 0.001 + Math.random() * 0.0015,
-        floatAmp: 2 + Math.random() * 3,
-        floatOffset: Math.random() * Math.PI * 2,
-      };
-
-      polyGroup.add(mesh);
-      shapes.push(mesh);
-    }
-
-    // --- 3. Interactive Mouse Parallax ---
     let mouseX = 0;
     let mouseY = 0;
     let targetX = 0;
@@ -131,45 +90,38 @@ const CinematicCanvas = () => {
       mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
       mouseY = -(e.clientY / window.innerHeight - 0.5) * 2;
     };
+
     window.addEventListener("mousemove", onMouseMove, { passive: true });
 
-    // --- 4. Window Resize ---
     const onResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     };
+
     window.addEventListener("resize", onResize);
 
-    // --- 5. Render Loop ---
-    let animationFrameId;
+    let animId;
     let clock = new THREE.Clock();
 
     const animate = () => {
-      animationFrameId = requestAnimationFrame(animate);
-      const time = clock.getElapsedTime();
+      animId = requestAnimationFrame(animate);
+      const elapsed = clock.getElapsedTime();
 
-      // Smooth camera easing
-      targetX += (mouseX * 12 - targetX) * 0.04;
-      targetY += (mouseY * 8 - targetY) * 0.04;
+      // Smooth camera interpolation (Apple smooth damping)
+      targetX += (mouseX * 4 - targetX) * 0.03;
+      targetY += (mouseY * 4 - targetY) * 0.03;
+
       camera.position.x = targetX;
       camera.position.y = targetY;
       camera.lookAt(0, 0, 0);
 
-      // Rotate particle starfield slowly
-      starPoints.rotation.y = time * 0.015;
-      starPoints.rotation.x = time * 0.008;
+      // Gentle planetary rotation
+      points.rotation.y = elapsed * 0.015;
+      points.rotation.x = elapsed * 0.008;
 
-      // Float and rotate polyhedra
-      shapes.forEach((mesh) => {
-        mesh.rotation.x += mesh.userData.rx;
-        mesh.rotation.y += mesh.userData.ry;
-        mesh.rotation.z += mesh.userData.rz;
-        mesh.position.y =
-          mesh.userData.baseY +
-          Math.sin(time * mesh.userData.floatSpeed * 1000 + mesh.userData.floatOffset) *
-            mesh.userData.floatAmp;
-      });
+      ring.rotation.z = elapsed * 0.02;
+      ring2.rotation.z = -elapsed * 0.015;
 
       renderer.render(scene, camera);
     };
@@ -177,13 +129,16 @@ const CinematicCanvas = () => {
     animate();
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      cancelAnimationFrame(animId);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("resize", onResize);
       renderer.dispose();
       starGeo.dispose();
       starMat.dispose();
-      geometries.forEach((g) => g.dispose());
+      ringGeo.dispose();
+      ringMat.dispose();
+      ringGeo2.dispose();
+      ringMat2.dispose();
     };
   }, []);
 
@@ -192,12 +147,12 @@ const CinematicCanvas = () => {
       ref={canvasRef}
       style={{
         position: "fixed",
-        inset: 0,
-        width: "100vw",
-        height: "100vh",
+        top: 0,
+        left: 0,
+        width: "100%",
+        height: "100%",
         pointerEvents: "none",
         zIndex: 0,
-        opacity: 0.9,
       }}
     />
   );

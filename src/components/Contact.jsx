@@ -1,128 +1,115 @@
-import React from 'react';
-import { Mail, Github, Linkedin, FileText, ArrowUpRight, MessageSquare, Sparkles } from 'lucide-react';
+import React from "react";
+import { Mail, Github, Linkedin, ArrowUpRight, Sparkles } from "lucide-react";
 
 const Contact = () => {
   return (
     <section id="contact" style={{
-      padding: "150px 8vw 120px",
-      maxWidth: "1100px",
+      padding: "120px 24px 100px",
+      maxWidth: "900px",
       margin: "0 auto",
       textAlign: "center",
       position: "relative",
     }}>
-      <div className="stag r" style={{ justifyContent: "center" }}>
+      <div className="apple-badge" style={{ display: "inline-block", marginBottom: "14px" }}>
         Direct Transmission
       </div>
 
-      <h2 className="sh r" style={{ marginBottom: "22px" }}>
-        Let's engineer something<br />
-        <em>resilient together.</em>
+      <h2 className="apple-headline" style={{ fontSize: "clamp(34px, 5vw, 64px)", marginBottom: "16px" }}>
+        Let's build something exceptional.
       </h2>
 
-      <p className="r" style={{
-        fontSize: "18px",
-        color: "rgba(226, 232, 240, 0.75)",
-        maxWidth: "620px",
-        margin: "0 auto 48px",
-        lineHeight: "1.65",
-      }}>
-        Whether you are seeking advice on multi-tenant SaaS architecture, looking for security audits and penetration testing, or exploring creative development.
+      <p className="apple-subheadline" style={{ fontSize: "18px", maxWidth: "580px", margin: "0 auto 48px" }}>
+        Available for multi-tenant SaaS architecture consultations, security audits, and high-stakes systems engineering.
       </p>
 
       {/* Main Mailto Box */}
-      <div className="r glass-panel" style={{
+      <div className="apple-glass" style={{
         padding: "48px 32px",
-        marginBottom: "48px",
-        border: "1px solid rgba(56, 189, 248, 0.25)",
-        background: "linear-gradient(145deg, rgba(14, 19, 36, 0.85) 0%, rgba(8, 11, 20, 0.95) 100%)",
-        boxShadow: "0 20px 50px -10px rgba(0, 0, 0, 0.8), 0 0 30px -10px rgba(56, 189, 248, 0.2)",
+        marginBottom: "40px",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
       }}>
         <div style={{
           fontSize: "12px",
           fontFamily: "var(--font-mono)",
-          color: "#38bdf8",
+          color: "var(--accent-apple)",
           textTransform: "uppercase",
-          letterSpacing: "0.1em",
-          marginBottom: "14px",
+          letterSpacing: "0.08em",
+          marginBottom: "12px",
         }}>
-          // PRIMARY CONTACT ENDPOINT
+          Direct Endpoint
         </div>
 
         <a
           href="mailto:contact@samuelolatidoye.space"
           style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "clamp(22px, 4.5vw, 38px)",
-            fontWeight: "800",
+            fontSize: "clamp(22px, 4vw, 36px)",
+            fontWeight: "700",
             color: "#ffffff",
             textDecoration: "none",
             letterSpacing: "-0.02em",
             wordBreak: "break-all",
-            display: "inline-block",
             transition: "color 0.2s ease",
           }}
-          onMouseOver={(e) => e.target.style.color = "#38bdf8"}
+          onMouseOver={(e) => e.target.style.color = "#2997ff"}
           onMouseOut={(e) => e.target.style.color = "#ffffff"}
         >
           contact@samuelolatidoye.space
         </a>
 
         <div style={{
-          marginTop: "16px",
-          fontSize: "13.5px",
-          color: "var(--text-muted)",
+          marginTop: "14px",
+          fontSize: "13px",
+          color: "var(--text-secondary)",
           display: "flex",
-          justifyContent: "center",
           gap: "8px",
         }}>
-          <span>Backup:</span>
-          <a
-            href="mailto:ixsamuel19@gmail.com"
-            style={{ color: "#38bdf8", textDecoration: "none" }}
-          >
+          <span>Secondary:</span>
+          <a href="mailto:ixsamuel19@gmail.com" style={{ color: "var(--accent-apple)", textDecoration: "none" }}>
             ixsamuel19@gmail.com
           </a>
         </div>
       </div>
 
-      {/* Social / Link Strip */}
-      <div className="r" style={{
+      {/* Social Strip */}
+      <div style={{
         display: "flex",
         flexWrap: "wrap",
-        gap: "16px",
+        gap: "14px",
         justifyContent: "center",
       }}>
         <a
           href="https://www.linkedin.com/in/samuel-olatidoye-880279300/"
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-secondary"
+          className="apple-btn-secondary"
         >
-          <Linkedin size={18} color="#38bdf8" />
-          <span>LinkedIn Profile</span>
-          <ArrowUpRight size={14} />
+          <Linkedin size={16} />
+          <span>LinkedIn</span>
+          <ArrowUpRight size={14} style={{ opacity: 0.6 }} />
         </a>
 
         <a
           href="https://github.com/sxmuel-py"
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-secondary"
+          className="apple-btn-secondary"
         >
-          <Github size={18} />
-          <span>GitHub Codebases</span>
-          <ArrowUpRight size={14} />
+          <Github size={16} />
+          <span>GitHub</span>
+          <ArrowUpRight size={14} style={{ opacity: 0.6 }} />
         </a>
 
         <a
           href="https://www.ngsims.com.ng"
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-secondary"
+          className="apple-btn-secondary"
         >
-          <Sparkles size={18} color="#34d399" />
-          <span>NG SIMS Platform</span>
-          <ArrowUpRight size={14} />
+          <Sparkles size={16} color="#30d158" />
+          <span>NG SIMS</span>
+          <ArrowUpRight size={14} style={{ opacity: 0.6 }} />
         </a>
       </div>
     </section>

@@ -1,183 +1,130 @@
-import React from 'react';
-import { Shield, Layout, Server, Database, Lock, Terminal, Wrench, Cpu, Radio, Network } from 'lucide-react';
+import React from "react";
+import { Shield, Layout, Server, Database, Cpu, CheckCircle } from "lucide-react";
 
 const Skills = () => {
-  const categories = [
+  const domains = [
     {
-      icon: <Shield size={22} color="#38bdf8" />,
-      accent: "#38bdf8",
       title: "Security & Penetration Testing",
-      tag: "VULN_ASSESS // RLS",
-      pills: [
-        "Vulnerability Assessment",
-        "Penetration Testing",
-        "Row-Level Security (RLS)",
-        "Zero-Trust RBAC",
-        "Session Tampering Defense",
+      badge: "Zero-Trust · RLS",
+      description: "Auditing multi-tenant boundary isolation, session integrity, and identity escalation surfaces.",
+      items: [
+        "Vulnerability Assessment & Pentesting",
+        "PostgreSQL Row-Level Security (RLS)",
+        "Zero-Trust RBAC & Session Protection",
         "Burp Suite & OWASP Top 10",
-        "Threat Modeling",
-        "Network Enumeration"
+        "Threat Modeling & Surface Mapping",
       ]
     },
     {
-      icon: <Layout size={22} color="#818cf8" />,
-      accent: "#818cf8",
-      title: "Modern Full-Stack & 3D Web",
-      tag: "NEXT16 // THREE.JS",
-      pills: [
-        "Next.js 16 (App Router)",
-        "Three.js & WebGL",
-        "React 19 & React 18",
-        "TypeScript",
-        "Server Actions",
-        "IndexedDB Sync Queues",
-        "Tailwind CSS & Glassmorphism",
-        "REST & RPC APIs"
+      title: "Modern Full-Stack & Spatial Web",
+      badge: "Next.js 16 · Three.js",
+      description: "Building production web applications with high-fidelity graphics and robust state machines.",
+      items: [
+        "Next.js 16 (App Router) & Server Actions",
+        "Three.js & WebGL Spatial Experiences",
+        "TypeScript & React 19 / 18",
+        "IndexedDB Offline Mutation Queues",
+        "Tailwind CSS & Spatial Glassmorphism",
       ]
     },
     {
-      icon: <Database size={22} color="#34d399" />,
-      accent: "#34d399",
-      title: "Databases & High-Scale Systems",
-      tag: "MULTI_TENANT // SQL",
-      pills: [
-        "PostgreSQL (Multi-Tenant)",
-        "Supabase Realtime",
-        "PGlite Embedded DB",
-        "MS SQL Server",
-        "Schema Migrations",
-        "Connection Pooling",
-        "Immutable Audit Logs",
-        "Transaction Locks"
+      title: "Databases & High-Scale Architecture",
+      badge: "Multi-Tenant · Supabase",
+      description: "Engineering data persistence layers that guarantee zero cross-tenant contamination.",
+      items: [
+        "PostgreSQL Multi-Tenant Schema Partitioning",
+        "Supabase Realtime & Auth Triggers",
+        "PGlite Embedded DB Test Runners",
+        "MS SQL Server & Query Optimization",
+        "Immutable Audit Logs & Write Locks",
       ]
     },
     {
-      icon: <Server size={22} color="#a855f7" />,
-      accent: "#a855f7",
-      title: "Infrastructure & DevOps",
-      tag: "LINUX // ITIL",
-      pills: [
-        "Linux Server Administration",
-        "Active Directory & M365",
-        "Cloudflare Edge Workers",
-        "Docker Containerization",
-        "Git & CI/CD Pipelines",
-        "Campus Network Security",
-        "Enterprise ITIL Standards",
-        "Paystack Automated Webhooks"
+      title: "Infrastructure & Enterprise Operations",
+      badge: "Cloudflare · Linux",
+      description: "Managing enterprise edge routing, identity providers, and compliance workflows.",
+      items: [
+        "Linux Server Administration & Hardening",
+        "Cloudflare Edge Routing & Vercel V10 API",
+        "Active Directory & Microsoft 365",
+        "Docker Containerization & CI/CD",
+        "ITIL Enterprise Standards & Paystack APIs",
       ]
-    },
+    }
   ];
 
   return (
     <section id="skills" style={{
-      padding: "130px 8vw",
-      maxWidth: "1400px",
+      padding: "100px 24px",
+      maxWidth: "1200px",
       margin: "0 auto",
       position: "relative",
     }}>
-      {/* Header */}
-      <div style={{ marginBottom: "64px" }}>
-        <div className="stag r">Technical Matrix</div>
-        <h2 className="sh r">
-          Capabilities engineered for<br />
-          <em>production robustness &amp; zero downtime.</em>
+      <div style={{ textAlign: "center", marginBottom: "60px" }}>
+        <div className="apple-badge" style={{ display: "inline-block", marginBottom: "14px" }}>
+          Core Competencies
+        </div>
+        <h2 className="apple-headline" style={{ fontSize: "clamp(32px, 4.5vw, 56px)", marginBottom: "16px" }}>
+          Capabilities engineered for scale.
         </h2>
-        <p className="r" style={{
-          fontSize: "17.5px",
-          color: "rgba(226, 232, 240, 0.72)",
-          maxWidth: "720px",
-          lineHeight: "1.65",
-        }}>
-          A battle-tested stack spanning low-level security auditing, resilient cloud architectures, and modern high-fidelity interactive user interfaces.
+        <p className="apple-subheadline" style={{ fontSize: "17.5px", maxWidth: "600px", margin: "0 auto" }}>
+          A battle-tested spectrum covering kernel-level security audits to fluid, spatial user experiences.
         </p>
       </div>
 
-      {/* Grid */}
       <div style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))",
-        gap: "28px",
+        gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))",
+        gap: "24px",
       }}>
-        {categories.map((c, i) => (
-          <div
-            key={i}
-            className="r glass-panel"
-            style={{
-              padding: "36px 30px",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-            }}
-          >
+        {domains.map((d, i) => (
+          <div key={i} className="apple-glass" style={{
+            padding: "32px 28px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+          }}>
             <div>
-              {/* Category Header */}
               <div style={{
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                marginBottom: "20px",
+                marginBottom: "16px",
               }}>
-                <div style={{
-                  width: "42px",
-                  height: "42px",
-                  borderRadius: "12px",
-                  background: `${c.accent}18`,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  border: `1px solid ${c.accent}35`,
-                }}>
-                  {c.icon}
-                </div>
-
-                <span style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "10.5px",
-                  color: c.accent,
-                  letterSpacing: "0.08em",
-                }}>
-                  {c.tag}
-                </span>
+                <span className="apple-badge" style={{ fontSize: "10.5px" }}>{d.badge}</span>
               </div>
 
               <h3 style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "20px",
-                fontWeight: "700",
+                fontSize: "19px",
+                fontWeight: "600",
                 color: "#ffffff",
-                marginBottom: "22px",
+                marginBottom: "8px",
                 letterSpacing: "-0.01em",
               }}>
-                {c.title}
+                {d.title}
               </h3>
 
-              {/* Skills Pills */}
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-                {c.pills.map((p) => (
-                  <span
-                    key={p}
-                    style={{
-                      padding: "6px 12px",
-                      borderRadius: "8px",
-                      background: "rgba(255, 255, 255, 0.04)",
-                      border: "1px solid rgba(255, 255, 255, 0.08)",
-                      fontSize: "12px",
-                      color: "#cbd5e1",
-                      fontFamily: "var(--font-mono)",
-                      transition: "all 0.2s ease",
-                    }}
-                    onMouseOver={(e) => {
-                      e.currentTarget.style.borderColor = c.accent;
-                      e.currentTarget.style.color = "#ffffff";
-                    }}
-                    onMouseOut={(e) => {
-                      e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.08)";
-                      e.currentTarget.style.color = "#cbd5e1";
-                    }}
-                  >
-                    {p}
-                  </span>
+              <p style={{
+                fontSize: "13.5px",
+                color: "var(--text-secondary)",
+                lineHeight: "1.5",
+                marginBottom: "24px",
+              }}>
+                {d.description}
+              </p>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                {d.items.map((item, idx) => (
+                  <div key={idx} style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    fontSize: "13px",
+                    color: "var(--text-primary)",
+                  }}>
+                    <div style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#2997ff" }} />
+                    <span>{item}</span>
+                  </div>
                 ))}
               </div>
             </div>

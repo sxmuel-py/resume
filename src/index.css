@@ -1,283 +1,207 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=SF+Pro+Display:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
 
 :root {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Cinematic Dark Obsidian Palette (Default & Persistent) */
-  --bg: #030408;
-  --bg-subtle: #080a12;
-  --bg-card: rgba(11, 15, 26, 0.72);
-  --bg-card-hover: rgba(18, 24, 42, 0.82);
-  --bg-card-glass: rgba(14, 19, 32, 0.6);
-  --bg-card-border: rgba(56, 189, 248, 0.12);
-  --bg-card-border-hover: rgba(56, 189, 248, 0.35);
+  /* Apple Pro Dark Spatial Palette */
+  --bg: #000000;
+  --bg-deep: #050507;
+  --surface-base: rgba(18, 18, 22, 0.65);
+  --surface-hover: rgba(28, 28, 34, 0.75);
+  --surface-glass: rgba(255, 255, 255, 0.04);
+  --surface-glass-active: rgba(255, 255, 255, 0.08);
 
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  --text-primary: #f5f5f7;
+  --text-secondary: #86868b;
+  --text-tertiary: #6e6e73;
 
-  --accent: #38bdf8;
-  --accent-cyan: #06b6d4;
-  --accent-blue: #3b82f6;
-  --accent-indigo: #6366f1;
-  --accent-violet: #a855f7;
-  --accent-emerald: #10b981;
+  --accent-apple: #2997ff;
+  --accent-cyan: #64d2ff;
+  --accent-indigo: #5e5ce6;
+  --accent-emerald: #30d158;
 
-  --accent-rgb: 56, 189, 248;
-  --accent-light: rgba(56, 189, 248, 0.12);
-  --glow-cyan: rgba(56, 189, 248, 0.22);
-  --glow-violet: rgba(168, 85, 247, 0.2);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-active: rgba(255, 255, 255, 0.28);
 
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --nav-bg: rgba(4, 6, 12, 0.65);
-  --glow: rgba(56, 189, 248, 0.18);
-  --success: #34d399;
-  --badge-bg: rgba(15, 23, 42, 0.75);
-  --badge-text: #cbd5e1;
-
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 10px 35px -5px rgba(0, 0, 0, 0.65);
-  --shadow-lg: 0 25px 60px -12px rgba(0, 0, 0, 0.85);
-  --shadow-glow: 0 0 40px -10px rgba(56, 189, 248, 0.25);
-}
-
-body.dark {
-  /* Aligned with root cinematic dark */
-  --bg: #030408;
-  --bg-subtle: #080a12;
-  --bg-card: rgba(11, 15, 26, 0.75);
-  --bg-card-hover: rgba(18, 24, 42, 0.85);
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --border: rgba(255, 255, 255, 0.08);
+  --blur-pro: blur(30px);
+  --shadow-pro: 0 30px 60px rgba(0, 0, 0, 0.7);
+  --shadow-pill: 0 8px 32px rgba(0, 0, 0, 0.45);
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #030408;
+  background-color: #000000;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
 }
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
+  background: #000000;
   overflow-x: hidden;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  position: relative;
   min-height: 100vh;
+  letter-spacing: -0.015em;
+  line-height: 1.5;
+  selection-background-color: rgba(41, 151, 255, 0.3);
 }
 
-/* Subtle cinematic vignette & scanlines overlay */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(circle at 50% 30%, transparent 60%, rgba(2, 3, 6, 0.75) 100%);
-  z-index: 1;
-}
-
-/* Custom Selection */
 ::selection {
-  background: rgba(56, 189, 248, 0.35);
+  background: rgba(41, 151, 255, 0.3);
   color: #ffffff;
 }
 
-/* Scrollbar */
+/* Scrollbar Minimalist */
 ::-webkit-scrollbar {
-  width: 7px;
+  width: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #04060c;
+  background: #000000;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.4);
+  background: rgba(255, 255, 255, 0.3);
 }
 
-/* Typography Helpers */
-.font-display {
-  font-family: var(--font-display);
+/* Apple Liquid Glass Panels */
+.apple-glass {
+  background: var(--surface-base);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 28px;
+  box-shadow: var(--shadow-pro);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.font-mono {
-  font-family: var(--font-mono);
+.apple-glass-pill {
+  background: rgba(24, 24, 27, 0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  box-shadow: var(--shadow-pill);
 }
 
-/* Cinematic Glow Text */
-.glow-text {
-  text-shadow: 0 0 35px rgba(56, 189, 248, 0.4);
-}
-
-.glow-gradient {
-  background: linear-gradient(135deg, #ffffff 20%, #cbd5e1 50%, #38bdf8 100%);
+/* Subtle Apple Gradient Typography */
+.apple-headline {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  background: linear-gradient(180deg, #ffffff 40%, rgba(255, 255, 255, 0.65) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.glow-gradient-subtle {
-  background: linear-gradient(180deg, #ffffff 0%, #94a3b8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.apple-subheadline {
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
 
-/* Section Headings */
-.stag {
+.apple-badge {
   font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Apple Pro Buttons */
+.apple-btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 14px;
-}
-
-.stag::before {
-  content: "//";
-  color: rgba(56, 189, 248, 0.5);
-}
-
-.sh {
-  font-family: var(--font-display);
-  font-size: clamp(32px, 5vw, 56px);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.12;
-  margin-bottom: 20px;
-  color: #ffffff;
-}
-
-.sh em {
-  font-style: normal;
-  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 60%, #c084fc 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Glassmorphic Cards */
-.glass-panel {
-  background: var(--bg-card);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  box-shadow: var(--shadow-md);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
-}
-
-.glass-panel:hover {
-  background: var(--bg-card-hover);
-  border-color: rgba(56, 189, 248, 0.3);
-  box-shadow: 0 16px 45px -10px rgba(0, 0, 0, 0.7), 0 0 30px -10px rgba(56, 189, 248, 0.2);
-  transform: translateY(-2px);
-}
-
-/* Interactive Spotlight / Radial Glow on hover */
-.spotlight-card {
-  position: relative;
-  background: rgba(11, 15, 26, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 24px;
-  overflow: hidden;
-  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.spotlight-card:hover {
-  border-color: rgba(56, 189, 248, 0.35);
-  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.8), 0 0 35px -8px rgba(56, 189, 248, 0.25);
-}
-
-/* Buttons */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 26px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
-  color: #030408;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #000000;
   font-weight: 600;
   font-size: 14px;
   letter-spacing: -0.01em;
   text-decoration: none;
-  box-shadow: 0 8px 24px -4px rgba(56, 189, 248, 0.45);
-  transition: all 0.25s ease;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: none;
   cursor: pointer;
 }
 
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px -2px rgba(56, 189, 248, 0.6);
-  filter: brightness(1.1);
+.apple-btn-primary:hover {
+  background: #e5e5ea;
+  transform: scale(1.02);
 }
 
-.btn-secondary {
+.apple-btn-secondary {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 13px 26px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #f8fafc;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #ffffff;
   font-weight: 500;
   font-size: 14px;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.25s ease;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
 }
 
-.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.22);
+.apple-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: scale(1.02);
+}
+
+/* Subtle Spatial Mesh Glows */
+.spatial-glow-subtle {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  opacity: 0.15;
+  transition: opacity 0.8s ease;
+}
+
+/* Interactive Timeline / Stage Tab Controls */
+.journey-tab {
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.journey-tab.active {
+  background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
-  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
-/* Reveal Animations */
-.r {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.r.v {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Interactive Bento Grid */
-.bento-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 24px;
-}
-
-@media (max-width: 960px) {
-  .bento-grid {
-    grid-template-columns: 1fr;
-  }
+.journey-tab:hover:not(.active) {
+  color: var(--text-primary);
 }

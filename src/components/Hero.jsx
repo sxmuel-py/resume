@@ -1,197 +1,140 @@
-import React from 'react';
-import { ArrowUpRight, ShieldCheck, Terminal, Sparkles, MapPin, Cpu, Database, Activity } from 'lucide-react';
+import React from "react";
+import { ArrowUpRight, Shield, Cpu, Sparkles, MapPin, Database, ChevronRight, Layers, Lock, Terminal } from "lucide-react";
 
-const Hero = () => {
+const Hero = ({ onExploreJourney }) => {
   return (
     <section id="hero" style={{
-      minHeight: "100vh",
+      minHeight: "92vh",
       display: "flex",
       flexDirection: "column",
       justifyContent: "center",
-      padding: "160px 8vw 100px",
+      alignItems: "center",
+      textAlign: "center",
+      padding: "140px 24px 80px",
       position: "relative",
-      maxWidth: "1400px",
+      maxWidth: "1100px",
       margin: "0 auto",
       width: "100%",
     }}>
-      {/* Top Status Pill */}
-      <div className="hero-eyebrow r" style={{
+      {/* Apple-style floating category pill */}
+      <div className="apple-glass-pill r" style={{
         display: "inline-flex",
         alignItems: "center",
         gap: "10px",
         padding: "8px 18px",
-        borderRadius: "9999px",
-        background: "rgba(15, 23, 42, 0.75)",
-        backdropFilter: "blur(16px)",
-        WebkitBackdropFilter: "blur(16px)",
-        border: "1px solid rgba(56, 189, 248, 0.25)",
-        width: "fit-content",
         marginBottom: "32px",
-        boxShadow: "0 0 20px -5px rgba(56, 189, 248, 0.25)",
       }}>
         <span style={{
-          width: "8px",
-          height: "8px",
+          width: "7px",
+          height: "7px",
           borderRadius: "50%",
-          background: "#34d399",
-          boxShadow: "0 0 12px #34d399",
-          display: "inline-block",
+          background: "#30d158",
+          boxShadow: "0 0 10px rgba(48, 209, 88, 0.6)",
         }} />
         <span style={{
-          fontSize: "12.5px",
-          fontWeight: "600",
-          fontFamily: "var(--font-mono)",
-          color: "#f8fafc",
-          letterSpacing: "0.02em",
+          fontSize: "13px",
+          fontWeight: "500",
+          color: "var(--text-primary)",
+          letterSpacing: "-0.01em",
         }}>
-          FOUNDER & CHIEF ARCHITECT · NG SIMS
+          Founder &amp; Systems Architect · NG SIMS
         </span>
-        <span style={{ color: "rgba(255, 255, 255, 0.2)" }}>|</span>
+        <span style={{ color: "var(--text-tertiary)" }}>·</span>
         <span style={{
-          fontSize: "12px",
-          color: "var(--text-muted)",
-          display: "flex",
-          alignItems: "center",
-          gap: "4px",
+          fontSize: "12.5px",
+          color: "var(--text-secondary)",
         }}>
-          <MapPin size={12} color="#38bdf8" /> Lagos, Nigeria
+          Lagos, Nigeria
         </span>
       </div>
 
-      {/* Main Cinematic Title */}
-      <h1 className="hero-name r" style={{
-        fontFamily: "var(--font-display)",
-        fontSize: "clamp(42px, 7.5vw, 92px)",
-        fontWeight: "800",
-        lineHeight: "1.06",
-        letterSpacing: "-0.04em",
-        marginBottom: "28px",
-        color: "#ffffff",
-        maxWidth: "1150px",
+      {/* Massive Apple Hero Headline */}
+      <h1 className="apple-headline r" style={{
+        fontSize: "clamp(46px, 8vw, 96px)",
+        lineHeight: "1.04",
+        marginBottom: "24px",
+        maxWidth: "960px",
       }}>
-        <span>Engineering resilient software &amp;</span>{" "}
-        <span style={{
-          background: "linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%)",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-          display: "inline",
-          whiteSpace: "nowrap",
-        }}>
-          bulletproof systems.
-        </span>
+        Engineering systems with zero tolerance for failure.
       </h1>
 
-      {/* Hero Narrative / Description */}
-      <p className="hero-role r" style={{
-        fontSize: "clamp(18px, 2.2vw, 22px)",
-        color: "rgba(226, 232, 240, 0.8)",
-        maxWidth: "840px",
-        lineHeight: "1.6",
+      {/* Apple Pro Subheadline */}
+      <p className="apple-subheadline r" style={{
+        fontSize: "clamp(19px, 2.4vw, 24px)",
+        maxWidth: "760px",
+        lineHeight: "1.5",
         marginBottom: "44px",
-        letterSpacing: "-0.01em",
-        fontWeight: "400",
       }}>
-        I'm <strong style={{ color: "#ffffff", fontWeight: "600" }}>Samuel Olatidoye</strong>, a Systems Architect and Creative Developer specializing in zero-compromise security, multi-tenant databases, and mission-critical offline architectures. Creator of <strong style={{ color: "#38bdf8" }}>NG SIMS</strong>.
+        I'm <span style={{ color: "#ffffff", fontWeight: "600" }}>Samuel Olatidoye</span>. I architect resilient multi-tenant SaaS, offline-first institutional databases, and mission-critical zero-trust infrastructure.
       </p>
 
-      {/* CTAs */}
-      <div className="hero-actions r" style={{
+      {/* Apple Segment CTA Strip */}
+      <div className="r" style={{
         display: "flex",
         flexWrap: "wrap",
-        gap: "18px",
-        alignItems: "center",
-        marginBottom: "72px",
+        justifyContent: "center",
+        gap: "16px",
+        marginBottom: "64px",
       }}>
-        <a href="#projects" className="btn-primary">
-          <span>Explore Featured Systems</span>
-          <ArrowUpRight size={18} />
+        <a
+          href="#journey"
+          onClick={(e) => {
+            e.preventDefault();
+            const el = document.getElementById("journey");
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+          }}
+          className="apple-btn-primary"
+        >
+          <span>Experience The Journey</span>
+          <ChevronRight size={16} />
         </a>
+
         <a
           href="https://www.ngsims.com.ng"
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-secondary"
+          className="apple-btn-secondary"
         >
-          <Sparkles size={16} color="#38bdf8" />
-          <span>Launch NG SIMS Platform</span>
-          <ArrowUpRight size={15} />
-        </a>
-        <a href="#contact" className="btn-secondary">
-          <span>Get in Touch</span>
+          <span>Launch NG SIMS</span>
+          <ArrowUpRight size={15} style={{ opacity: 0.7 }} />
         </a>
       </div>
 
-      {/* Futuristic Real-Time Diagnostics Terminal Widget */}
-      <div className="r glass-panel" style={{
-        padding: "24px 32px",
-        maxWidth: "920px",
-        border: "1px solid rgba(56, 189, 248, 0.2)",
-        background: "rgba(10, 14, 24, 0.7)",
+      {/* Apple HIG 3-Pillar Telemetry Grid */}
+      <div className="r apple-glass" style={{
+        width: "100%",
+        maxWidth: "940px",
+        padding: "28px 36px",
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+        gap: "28px",
+        textAlign: "left",
       }}>
-        <div style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: "18px",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
-          paddingBottom: "12px",
-        }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#ef4444" }} />
-            <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#f59e0b" }} />
-            <span style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#10b981" }} />
-            <span style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "12px",
-              color: "var(--text-muted)",
-              marginLeft: "8px",
-            }}>
-              system_telemetry.v2.sh
-            </span>
+        <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--accent-apple)" }}>
+            <Database size={16} />
+            <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.06em", textTransform: "uppercase" }}>FLAGSHIP CLUSTER</span>
           </div>
-
-          <div style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "8px",
-            fontFamily: "var(--font-mono)",
-            fontSize: "11px",
-            color: "#34d399",
-          }}>
-            <Activity size={13} className="animate-pulse" />
-            <span>ALL NODES HEALTHY · 99.98% UPTIME</span>
-          </div>
+          <div style={{ fontSize: "16px", fontWeight: "600", color: "#ffffff" }}>NG SIMS Multi-Tenant</div>
+          <div style={{ fontSize: "13px", color: "var(--text-secondary)" }}>100–500+ Nigerian institutions supported by Lotus &amp; Sterling Bank.</div>
         </div>
 
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-          gap: "20px",
-          fontFamily: "var(--font-mono)",
-        }}>
-          <div>
-            <div style={{ fontSize: "11px", color: "var(--text-dim)", marginBottom: "4px" }}>FLAGSHIP CLUSTER</div>
-            <div style={{ fontSize: "14px", color: "#f8fafc", fontWeight: "600" }}>NG SIMS Multi-Tenant</div>
-            <div style={{ fontSize: "11px", color: "#38bdf8", marginTop: "2px" }}>Subdomain RLS Engine</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--accent-cyan)" }}>
+            <Cpu size={16} />
+            <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.06em", textTransform: "uppercase" }}>RESILIENCY MODEL</span>
           </div>
+          <div style={{ fontSize: "16px", fontWeight: "600", color: "#ffffff" }}>Offline-First Mutation Queue</div>
+          <div style={{ fontSize: "13px", color: "var(--text-secondary)" }}>IndexedDB local persistence with zero loss during power or network outages.</div>
+        </div>
 
-          <div>
-            <div style={{ fontSize: "11px", color: "var(--text-dim)", marginBottom: "4px" }}>INSTITUTION CAPACITY</div>
-            <div style={{ fontSize: "14px", color: "#f8fafc", fontWeight: "600" }}>100 - 500+ Schools</div>
-            <div style={{ fontSize: "11px", color: "#34d399", marginTop: "2px" }}>Lotus &amp; Sterling Banked</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--accent-emerald)" }}>
+            <Shield size={16} />
+            <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.06em", textTransform: "uppercase" }}>DEFENSIVE CORE</span>
           </div>
-
-          <div>
-            <div style={{ fontSize: "11px", color: "var(--text-dim)", marginBottom: "4px" }}>DEFENSE MATRIX</div>
-            <div style={{ fontSize: "14px", color: "#f8fafc", fontWeight: "600" }}>Immutable Triggers</div>
-            <div style={{ fontSize: "11px", color: "#a855f7", marginTop: "2px" }}>Zero Cross-Tenant Leakage</div>
-          </div>
-
-          <div>
-            <div style={{ fontSize: "11px", color: "var(--text-dim)", marginBottom: "4px" }}>CORE FOCUS</div>
-            <div style={{ fontSize: "14px", color: "#f8fafc", fontWeight: "600" }}>Offline-First Sync</div>
-            <div style={{ fontSize: "11px", color: "#f59e0b", marginTop: "2px" }}>IndexedDB + PostgreSQL</div>
-          </div>
+          <div style={{ fontSize: "16px", fontWeight: "600", color: "#ffffff" }}>PostgreSQL RLS Engine</div>
+          <div style={{ fontSize: "13px", color: "var(--text-secondary)" }}>Database-level tenant boundaries with automated PGlite verification.</div>
         </div>
       </div>
     </section>

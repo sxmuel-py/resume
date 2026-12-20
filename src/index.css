@@ -234,18 +234,14 @@ body {
 /* Seamless Dark-Space Image Blending */
 .space-blend-hero {
   mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(ellipse 84% 86% at 52% 52%, #000 66%, transparent 100%);
-  mask-image: radial-gradient(ellipse 84% 86% at 52% 52%, #000 66%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 76% 78% at 50% 50%, #000 50%, rgba(0, 0, 0, 0.6) 76%, transparent 96%);
+  mask-image: radial-gradient(ellipse 76% 78% at 50% 50%, #000 50%, rgba(0, 0, 0, 0.6) 76%, transparent 96%);
 }
 
 .space-blend-contact {
   mix-blend-mode: lighten;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 88%, transparent 100%),
-                      linear-gradient(to bottom, transparent 0%, #000 10%, #000 94%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 88%, transparent 100%),
-              linear-gradient(to bottom, transparent 0%, #000 10%, #000 94%, transparent 100%);
-  mask-composite: intersect;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 48% 52%, #000 52%, rgba(0, 0, 0, 0.55) 78%, transparent 97%);
+  mask-image: radial-gradient(ellipse 80% 80% at 48% 52%, #000 52%, rgba(0, 0, 0, 0.55) 78%, transparent 97%);
 }
 
 /* Keyframes */

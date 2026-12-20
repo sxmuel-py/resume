@@ -85,8 +85,8 @@ export default function SpaceContact() {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
-                gap: 28,
+                gridTemplateColumns: "repeat(auto-fit, minmax(255px, 1fr))",
+                gap: 24,
                 alignItems: "center",
               }}
             >
@@ -235,8 +235,8 @@ export default function SpaceContact() {
                   >
                     <Linkedin size={16} />
                   </span>
-                  <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                    linkedin.com/in/samuel-olatidoye
+                  <span style={{ fontSize: 13.5, fontWeight: 500, whiteSpace: "nowrap" }}>
+                    LinkedIn · Samuel Olatidoye
                   </span>
                 </a>
 
@@ -311,7 +311,7 @@ export default function SpaceContact() {
                   >
                     <MessageCircle size={16} />
                   </span>
-                  <span>WhatsApp · +234 913 307 8818</span>
+                  <span style={{ whiteSpace: "nowrap" }}>+234 913 307 8818 (WhatsApp)</span>
                 </a>
               </div>
             </div>

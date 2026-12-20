@@ -19,14 +19,18 @@ export default function App() {
     if (loading) return;
 
     const handleScroll = () => {
-      const scrollPos = window.scrollY + 260;
-      for (let i = SECTIONS.length - 1; i >= 0; i--) {
+      const mid = window.innerHeight * 0.35;
+      let current = SECTIONS[0];
+      for (let i = 0; i < SECTIONS.length; i++) {
         const el = document.getElementById(SECTIONS[i]);
-        if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(SECTIONS[i]);
-          break;
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= mid) {
+            current = SECTIONS[i];
+          }
         }
       }
+      setActiveSection(current);
     };
 
     handleScroll();

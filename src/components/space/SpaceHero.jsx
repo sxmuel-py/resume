@@ -130,31 +130,38 @@ export default function SpaceHero() {
             {/* Typing Subheadline */}
             <div
               style={{
-                fontSize: "clamp(1.05rem, 1.8vw, 1.25rem)",
-                fontWeight: 600,
-                color: "#e2e8f0",
                 marginBottom: 14,
-                minHeight: 32,
                 display: "flex",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: 6,
+                flexDirection: "column",
+                gap: 4,
               }}
             >
-              <span style={{ color: "#c4b5fd" }}>{displayed}</span>
-              <span
-                className="animate-blink"
+              <div
                 style={{
-                  display: "inline-block",
-                  width: 2.5,
-                  height: "1.1em",
-                  background: "#a78bfa",
-                  borderRadius: 2,
+                  fontSize: "clamp(1.1rem, 1.9vw, 1.3rem)",
+                  fontWeight: 600,
+                  color: "#e2e8f0",
+                  minHeight: 30,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 6,
                 }}
-              />
-              <span style={{ color: "#6e6e91", fontWeight: 400, fontSize: 14, marginLeft: 4 }}>
-                · Founder @ EnigmaGrid Technologies
-              </span>
+              >
+                <span style={{ color: "#c4b5fd" }}>{displayed}</span>
+                <span
+                  className="animate-blink"
+                  style={{
+                    display: "inline-block",
+                    width: 2.5,
+                    height: "1.1em",
+                    background: "#a78bfa",
+                    borderRadius: 2,
+                  }}
+                />
+              </div>
+              <div style={{ color: "#8e8eb2", fontWeight: 500, fontSize: 13.5 }}>
+                Founder @ EnigmaGrid Technologies
+              </div>
             </div>
 
             {/* Bio Summary */}

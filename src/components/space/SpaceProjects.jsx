@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { forwardRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -211,7 +212,7 @@ const PROJECTS = [
   },
 ];
 
-function ProjectCard({ project, onOpen }) {
+const ProjectCard = forwardRef(function ProjectCard({ project, onOpen }, ref) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const handleMove = (e) => {
@@ -223,6 +224,7 @@ function ProjectCard({ project, onOpen }) {
 
   return (
     <motion.div
+      ref={ref}
       layout
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
@@ -349,7 +351,7 @@ function ProjectCard({ project, onOpen }) {
       </div>
     </motion.div>
   );
-}
+});
 
 export default function SpaceProjects() {
   const [startIndex, setStartIndex] = useState(0);
@@ -450,27 +452,32 @@ export default function SpaceProjects() {
         </div>
       </div>
 
-      {/* Interactive Detailed Project Modal */}
-      <AnimatePresence>
-        {activeModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActiveModal(null)}
-            style={{
-              position: "fixed",
-              inset: 0,
-              zIndex: 900,
-              background: "rgba(4, 4, 14, 0.78)",
-              backdropFilter: "blur(10px)",
-              WebkitBackdropFilter: "blur(10px)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: 20,
-            }}
-          >
+      {/* Interactive Detailed Project Modal (Portal above navbar) */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {activeModal && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setActiveModal(null)}
+                role="dialog"
+                aria-modal="true"
+                aria-label={`${activeModal.title} details`}
+                style={{
+                  position: "fixed",
+                  inset: 0,
+                  zIndex: 9999,
+                  background: "rgba(4, 4, 14, 0.82)",
+                  backdropFilter: "blur(12px)",
+                  WebkitBackdropFilter: "blur(12px)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  padding: 20,
+                }}
+              >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 18 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -651,8 +658,10 @@ export default function SpaceProjects() {
               </div>
             </motion.div>
           </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }

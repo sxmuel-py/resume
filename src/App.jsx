@@ -1,211 +1,122 @@
-import React, { useState, useEffect } from "react";
-import "./index.css";
-import Hero from "./components/Hero";
-import InteractiveJourney from "./components/InteractiveJourney";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Experience from "./components/Experience";
-import Contact from "./components/Contact";
-import CinematicCanvas from "./components/CinematicCanvas";
-import Preloader from "./components/Preloader";
-import { ArrowUpRight } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { ArrowUp } from "lucide-react";
+import { StarfieldCanvas, CursorGlow } from "./components/space/StarfieldCanvas";
+import SpacePreloader from "./components/space/SpacePreloader";
+import SpaceNavbar from "./components/space/SpaceNavbar";
+import SpaceHero from "./components/space/SpaceHero";
+import SpaceAbout from "./components/space/SpaceAbout";
+import SpaceSkills from "./components/space/SpaceSkills";
+import SpaceProjects from "./components/space/SpaceProjects";
+import SpaceContact from "./components/space/SpaceContact";
 
-const NAV_ITEMS = [
-  { href: "#journey", label: "Journey" },
-  { href: "#about", label: "Philosophy" },
-  { href: "#skills", label: "Capabilities" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
-];
+const SECTIONS = ["home", "about", "skills", "projects", "contact"];
 
-function AppleNavigation() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  return (
-    <header style={{
-      position: "fixed",
-      top: 0,
-      left: 0,
-      right: 0,
-      zIndex: 500,
-      display: "flex",
-      justifyContent: "center",
-      padding: scrolled ? "14px 20px" : "24px 20px",
-      transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
-      pointerEvents: "none",
-    }}>
-      <nav className="apple-glass-pill" style={{
-        pointerEvents: "auto",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        padding: "8px 20px",
-        width: "100%",
-        maxWidth: "960px",
-        gap: "24px",
-      }}>
-        {/* Brand */}
-        <a href="#hero" style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "8px",
-          textDecoration: "none",
-          color: "#ffffff",
-        }}>
-          <div style={{
-            width: "24px",
-            height: "24px",
-            borderRadius: "6px",
-            background: "#ffffff",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}>
-            <span style={{ fontSize: "11px", fontWeight: "800", color: "#000000" }}>S</span>
-          </div>
-          <span style={{
-            fontSize: "13.5px",
-            fontWeight: "600",
-            letterSpacing: "-0.01em",
-          }}>
-            Samuel Olatidoye
-          </span>
-        </a>
-
-        {/* Links */}
-        <div style={{ display: "flex", alignItems: "center", gap: "22px" }} className="nav-links-wrap">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              style={{
-                fontSize: "13px",
-                color: "var(--text-secondary)",
-                textDecoration: "none",
-                transition: "color 0.2s ease",
-              }}
-              onMouseOver={(e) => e.target.style.color = "#ffffff"}
-              onMouseOut={(e) => e.target.style.color = "var(--text-secondary)"}
-            >
-              {item.label}
-            </a>
-          ))}
-        </div>
-
-        {/* Action */}
-        <a
-          href="https://www.ngsims.com.ng"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="apple-badge"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "6px",
-            textDecoration: "none",
-            color: "#ffffff",
-            borderColor: "rgba(255, 255, 255, 0.16)",
-          }}
-        >
-          <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#30d158" }} />
-          <span>NG SIMS</span>
-          <ArrowUpRight size={12} style={{ opacity: 0.6 }} />
-        </a>
-      </nav>
-
-      <style>{`
-        @media (max-width: 768px) {
-          .nav-links-wrap { display: none !important; }
-        }
-      `}</style>
-    </header>
-  );
-}
-
-function App() {
+export default function App() {
   const [loading, setLoading] = useState(true);
+  const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
     if (loading) return;
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("v");
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
-    );
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + 260;
+      for (let i = SECTIONS.length - 1; i >= 0; i--) {
+        const el = document.getElementById(SECTIONS[i]);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveSection(SECTIONS[i]);
+          break;
+        }
+      }
+    };
 
-    const elements = document.querySelectorAll(".r");
-    elements.forEach((el) => io.observe(el));
-
-    return () => elements.forEach((el) => io.unobserve(el));
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, [loading]);
 
-  if (loading) {
-    return <Preloader onComplete={() => setLoading(false)} />;
-  }
-
   return (
-    <div style={{ position: "relative", minHeight: "100vh", background: "#000000" }}>
-      {/* Apple VisionOS Spatial Horizon Mesh */}
-      <CinematicCanvas />
+    <div style={{ position: "relative", minHeight: "100vh", background: "#060613" }}>
+      {loading && <SpacePreloader onComplete={() => setLoading(false)} />}
 
-      {/* Floating Glass Navigation */}
-      <AppleNavigation />
+      {/* Space Starfield + Desktop Purple Cursor Glow */}
+      <StarfieldCanvas />
+      <CursorGlow />
 
-      {/* Main Flow */}
+      {/* Floating Glass Navbar */}
+      <SpaceNavbar activeSection={activeSection} />
+
+      {/* Main Space Portfolio Flow */}
       <main style={{ position: "relative", zIndex: 10 }}>
-        <Hero />
-        <InteractiveJourney />
-        <About />
-        <Skills />
-        <Experience />
-        <Contact />
+        <SpaceHero />
+        <div className="space-divider" />
+        <SpaceAbout />
+        <div className="space-divider" />
+        <SpaceSkills />
+        <div className="space-divider" />
+        <SpaceProjects />
+        <div className="space-divider" />
+        <SpaceContact />
       </main>
 
-      {/* Minimal Apple Footer */}
-      <footer style={{
-        position: "relative",
-        zIndex: 10,
-        padding: "48px 24px",
-        display: "flex",
-        flexWrap: "wrap",
-        justifyContent: "space-between",
-        alignItems: "center",
-        gap: "20px",
-        fontSize: "12px",
-        color: "var(--text-tertiary)",
-        borderTop: "1px solid rgba(255, 255, 255, 0.08)",
-        maxWidth: "1100px",
-        margin: "0 auto",
-      }}>
-        <div>
-          © 2026 Samuel Olatidoye · Designed with Apple HIG precision
-        </div>
-        <div style={{ display: "flex", gap: "24px" }}>
-          <a href="https://www.linkedin.com/in/samuel-olatidoye-880279300/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text-secondary)", textDecoration: "none" }}>
-            LinkedIn
-          </a>
-          <a href="https://github.com/sxmuel-py" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text-secondary)", textDecoration: "none" }}>
-            GitHub
-          </a>
-          <a href="https://www.ngsims.com.ng" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text-secondary)", textDecoration: "none" }}>
-            NG SIMS
-          </a>
+      {/* Space Footer */}
+      <footer
+        style={{
+          position: "relative",
+          zIndex: 10,
+          borderTop: "1px solid rgba(139, 92, 246, 0.16)",
+          padding: "28px 0 34px",
+        }}
+      >
+        <div
+          className="space-container"
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 16,
+            fontSize: 13,
+            color: "var(--text-muted)",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <span
+              style={{
+                width: 28,
+                height: 28,
+                borderRadius: 8,
+                background: "linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%)",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontFamily: "var(--font-display)",
+                fontWeight: 800,
+                fontSize: 15,
+                color: "#ffffff",
+              }}
+            >
+              S
+            </span>
+            <span>
+              © 2026 Samuel Olatidoye · Built with 💜 and lots of caffeine.
+            </span>
+          </div>
+
+          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+            <span style={{ color: "var(--text-secondary)", fontWeight: 500 }}>
+              Code • Create • Innovate
+            </span>
+            <a
+              href="#home"
+              aria-label="Scroll back to top"
+              className="social-icon-btn"
+              style={{ width: 34, height: 34, borderRadius: 999 }}
+            >
+              <ArrowUp size={15} />
+            </a>
+          </div>
         </div>
       </footer>
     </div>
   );
 }
-
-export default App;

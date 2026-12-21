@@ -8,6 +8,7 @@ import SpaceAbout from "./components/space/SpaceAbout";
 import SpaceSkills from "./components/space/SpaceSkills";
 import SpaceProjects from "./components/space/SpaceProjects";
 import SpaceContact from "./components/space/SpaceContact";
+import AmbientMusicPlayer from "./components/space/AmbientMusicPlayer";
 
 const SECTIONS = ["home", "about", "skills", "projects", "contact"];
 
@@ -121,6 +122,9 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Optional Zero-Copyright Calm Space Ambient Music Toggle */}
+      <AmbientMusicPlayer />
     </div>
   );
 }

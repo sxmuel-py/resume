@@ -27,10 +27,10 @@ const PROJECTS = [
     accent: "#38bdf8",
     gradient: "linear-gradient(135deg, rgba(14, 165, 233, 0.22) 0%, rgba(15, 23, 42, 0.92) 70%)",
     summary:
-      "Multi-tenant Nigerian school operating system with offline-first classroom sync, Clio Voice AI assistant, Paystack bursary reconciliation, CBT lab kiosks, and QR-verified PDF report cards.",
+      "Multi-tenant Nigerian school operating system with offline-first classroom sync, Clio Voice & Vision AI assistant, Paystack bursary reconciliation, CBT lab kiosks, and QR-verified PDF report cards.",
     highlights: [
       "Dynamic school subdomains (*.ngsims.com.ng) with strict PostgreSQL Row-Level Security",
-      "Clio Voice AI powered by Gemini 2.5 Flash native audio & neural TTS",
+      "Clio Voice & Vision AI powered by Gemini 2.5 Flash native audio, neural TTS & photo score scanning",
       "Offline-first IndexedDB attendance & CA score sync for unreliable networks",
       "Compulsory-first Naira invoicing, part-payments, and Paystack checkout",
     ],
@@ -40,18 +40,23 @@ const PROJECTS = [
     logoRender: () => (
       <div
         style={{
-          fontFamily: "var(--font-display)",
-          fontWeight: 900,
-          fontSize: 34,
-          letterSpacing: "-0.04em",
-          fontStyle: "italic",
-          background: "linear-gradient(90deg, #38bdf8 0%, #60a5fa 60%, #818cf8 100%)",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-          lineHeight: 1,
+          width: 48,
+          height: 48,
+          borderRadius: 14,
+          background: "rgba(255, 255, 255, 0.08)",
+          border: "1px solid rgba(56, 189, 248, 0.3)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: 6,
+          overflow: "hidden",
         }}
       >
-        NGS
+        <img
+          src="/assets/logos/ngsims.png"
+          alt="NG SIMS official logo"
+          style={{ width: "100%", height: "100%", objectFit: "contain" }}
+        />
       </div>
     ),
   },
@@ -64,7 +69,7 @@ const PROJECTS = [
     accent: "#60a5fa",
     gradient: "linear-gradient(135deg, rgba(59, 130, 246, 0.24) 0%, rgba(15, 23, 42, 0.92) 70%)",
     summary:
-      "Local visibility, digital audit intelligence, and conversion storefronts engineered for UK care agencies, clinics, and local service businesses.",
+      "Local visibility, digital audit intelligence, and private-pay conversion storefronts engineered for UK care agencies, clinics, and local service businesses.",
     highlights: [
       "Automated digital presence auditing & local search visibility scoring",
       "Verticalized high-conversion landing templates for UK care & clinics",
@@ -76,18 +81,22 @@ const PROJECTS = [
     logoRender: () => (
       <div
         style={{
-          width: 44,
-          height: 44,
+          width: 48,
+          height: 48,
           borderRadius: 14,
-          background: "linear-gradient(135deg, #38bdf8 0%, #2563eb 100%)",
+          background: "rgba(255, 255, 255, 0.92)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          boxShadow: "0 8px 22px rgba(56, 189, 248, 0.35)",
-          color: "#ffffff",
+          padding: 6,
+          overflow: "hidden",
         }}
       >
-        <HeartPulse size={22} />
+        <img
+          src="/assets/logos/presencepilot.png"
+          alt="PresencePilot official logo"
+          style={{ width: "100%", height: "100%", objectFit: "contain" }}
+        />
       </div>
     ),
   },
@@ -110,32 +119,66 @@ const PROJECTS = [
     liveUrl: null,
     githubUrl: "https://github.com/sxmuel-py",
     logoRender: () => (
-      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-        <div
-          style={{
-            width: 38,
-            height: 38,
-            borderRadius: 11,
-            background: "linear-gradient(135deg, #fbbf24 0%, #ea580c 100%)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "#090817",
-          }}
-        >
-          <TrendingUp size={20} strokeWidth={2.5} />
-        </div>
-        <span
-          style={{
-            fontFamily: "var(--font-display)",
-            fontWeight: 800,
-            fontSize: 24,
-            color: "#ffffff",
-            letterSpacing: "-0.02em",
-          }}
-        >
-          DMC
-        </span>
+      <div
+        style={{
+          width: 48,
+          height: 48,
+          borderRadius: 14,
+          background: "rgba(15, 23, 42, 0.9)",
+          border: "1px solid rgba(251, 191, 36, 0.35)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: 5,
+          overflow: "hidden",
+        }}
+      >
+        <img
+          src="/assets/logos/dmc.png"
+          alt="DMC Dumb Money Concepts official logo"
+          style={{ width: "100%", height: "100%", objectFit: "contain" }}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "bookies-nightmare",
+    shortLogo: "BN",
+    title: "Bookie's Nightmare",
+    subtitle: "Quantitative Sports Analytics",
+    status: "Quant Engine",
+    accent: "#10b981",
+    gradient: "linear-gradient(135deg, rgba(16, 185, 129, 0.24) 0%, rgba(15, 23, 42, 0.92) 70%)",
+    summary:
+      "Statistical football probability and value-modeling engine built on Dixon-Coles bivariate Poisson models, automated historical backtesting, live ESPN/API-Football ingestion, and Kelly-criterion edge optimization.",
+    highlights: [
+      "Custom Python Dixon-Coles statistical engine & rolling historical backtester",
+      "Live match data pipelines via API-Football & ESPN with precomputed daily slates",
+      "Expected-value (EV) edge detector & bankroll optimizer with Next.js dashboard",
+    ],
+    tech: ["Python", "Dixon-Coles", "Next.js", "TypeScript", "API-Football", "Data Science"],
+    liveUrl: null,
+    githubUrl: "https://github.com/sxmuel-py",
+    logoRender: () => (
+      <div
+        style={{
+          width: 48,
+          height: 48,
+          borderRadius: 14,
+          background: "rgba(15, 23, 42, 0.9)",
+          border: "1px solid rgba(16, 185, 129, 0.35)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: 4,
+          overflow: "hidden",
+        }}
+      >
+        <img
+          src="/assets/logos/bookies-nightmare.png"
+          alt="Bookie's Nightmare official logo"
+          style={{ width: "100%", height: "100%", objectFit: "contain" }}
+        />
       </div>
     ),
   },

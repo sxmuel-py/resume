@@ -6,126 +6,65 @@ import { PurpleBrushUnderline } from "./MagneticButton";
 const TECH_STACK = [
   {
     name: "React",
-    color: "#61DAFB",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
     desc: "Component-driven UIs with smooth state & motion.",
     usedIn: "NG SIMS Dashboard, OrderCraft Storefronts, and this Space Portfolio.",
-    glyph: (
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="12" r="2.2" fill="#61DAFB" />
-        <ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="#61DAFB" strokeWidth="1.4" />
-        <ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="#61DAFB" strokeWidth="1.4" transform="rotate(60 12 12)" />
-        <ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="#61DAFB" strokeWidth="1.4" transform="rotate(120 12 12)" />
-      </svg>
-    ),
   },
   {
     name: "Next.js",
-    color: "#FFFFFF",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg",
+    invertOnDark: true,
     desc: "App Router, Server Actions, SEO & multi-tenant routing.",
     usedIn: "NG SIMS (multi-tenant subdomain routing + SSR), NG SIMS Marketing Site & OrderCraft.",
-    glyph: (
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="12" r="10" fill="#11111D" stroke="#E2E8F0" strokeWidth="1.5" />
-        <path d="M8.5 16V8L16.8 18.2M15.5 8V12.5" stroke="#FFFFFF" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
   },
   {
     name: "TypeScript",
-    color: "#3178C6",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
     desc: "Type-safe full-stack contracts & zero-surprise refactors.",
     usedIn: "NG SIMS finance ledger, Paystack webhooks, Clio AI routes & OrderCraft.",
-    glyph: (
-      <div style={{ width: 30, height: 30, borderRadius: 7, background: "#3178C6", display: "flex", alignItems: "flex-end", justifyContent: "flex-end", padding: "3px 4px", fontWeight: 800, fontSize: 13, color: "#fff", fontFamily: "var(--font-display)" }}>
-        TS
-      </div>
-    ),
   },
   {
     name: "Python",
-    color: "#FACC15",
-    desc: "Automation, NLP search, computer vision & security scripts.",
-    usedIn: "Sonar (TF-IDF codebase search CLI), Oculus (OpenCV moderation), & recon scripts.",
-    glyph: (
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-        <path d="M12 3C8.5 3 8.8 4.6 8.8 4.6V7H12.2V7.8H7C7 7.8 4.5 7.5 4.5 11.2C4.5 14.9 6.7 14.8 6.7 14.8H8V12.8C8 12.8 7.9 10.6 10.2 10.6H13.8C13.8 10.6 15.8 10.6 15.8 8.6V5.3C15.8 5.3 16.1 3 12 3Z" fill="#3B82F6" />
-        <path d="M12 21C15.5 21 15.2 19.4 15.2 19.4V17H11.8V16.2H17C17 16.2 19.5 16.5 19.5 12.8C19.5 9.1 17.3 9.2 17.3 9.2H16V11.2C16 11.2 16.1 13.4 13.8 13.4H10.2C10.2 13.4 8.2 13.4 8.2 15.4V18.7C8.2 18.7 7.9 21 12 21Z" fill="#FACC15" />
-      </svg>
-    ),
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
+    desc: "Quantitative modeling, NLP search, computer vision & security scripts.",
+    usedIn: "Bookie's Nightmare (Dixon-Coles modeling), Sonar (TF-IDF CLI), Oculus & recon tools.",
   },
   {
     name: "Django",
-    color: "#34D399",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg",
+    greenTint: true,
     desc: "Batteries-included Python backends & rapid admin APIs.",
     usedIn: "Internal SaaS prototypes, data pipelines, and PresencePilot audit tooling.",
-    glyph: (
-      <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 22, color: "#34D399", letterSpacing: "-0.06em" }}>
-        dj
-      </div>
-    ),
   },
   {
     name: "Tailwind CSS",
-    color: "#38BDF8",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
     desc: "Rapid, responsive design systems with crisp polish.",
     usedIn: "NG SIMS Marketing Site, OrderCraft mobile storefront & PresencePilot.",
-    glyph: (
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-        <path d="M12 6C9.3 6 7.7 7.3 7 10C8 8.7 9.2 8.2 10.5 8.5C11.3 8.7 11.8 9.3 12.4 9.9C13.4 10.9 14.5 12 17 12C19.7 12 21.3 10.7 22 8C21 9.3 19.8 9.8 18.5 9.5C17.7 9.3 17.2 8.7 16.6 8.1C15.6 7.1 14.5 6 12 6ZM7 12C4.3 12 2.7 13.3 2 16C3 14.7 4.2 14.2 5.5 14.5C6.3 14.7 6.8 15.3 7.4 15.9C8.4 16.9 9.5 18 12 18C14.7 18 16.3 16.7 17 14C16 15.3 14.8 15.8 13.5 15.5C12.7 15.3 12.2 14.7 11.6 14.1C10.6 13.1 9.5 12 7 12Z" fill="#38BDF8" />
-      </svg>
-    ),
   },
   {
     name: "PostgreSQL",
-    color: "#60A5FA",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
     desc: "Strict Row-Level Security (RLS), triggers & financial RPCs.",
     usedIn: "NG SIMS multi-tenant school ledger & OrderCraft vendor database (Supabase).",
-    glyph: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-        <ellipse cx="12" cy="6.5" rx="7.5" ry="3.2" stroke="#60A5FA" strokeWidth="1.8" />
-        <path d="M4.5 6.5V17.5C4.5 19.3 7.9 20.7 12 20.7C16.1 20.7 19.5 19.3 19.5 17.5V6.5" stroke="#60A5FA" strokeWidth="1.8" />
-        <path d="M4.5 12C4.5 13.8 7.9 15.2 12 15.2C16.1 15.2 19.5 13.8 19.5 12" stroke="#60A5FA" strokeWidth="1.5" />
-      </svg>
-    ),
   },
   {
     name: "Git",
-    color: "#F97316",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
     desc: "Clean branch workflows, CI/CD deploys & version history.",
     usedIn: "All EnigmaGrid repositories deployed continuously to Vercel & GitHub.",
-    glyph: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-        <rect x="4" y="12" width="11.3" height="11.3" rx="2" transform="rotate(-45 4 12)" fill="#F97316" />
-        <circle cx="12" cy="9" r="1.5" fill="#060613" />
-        <circle cx="12" cy="15" r="1.5" fill="#060613" />
-        <circle cx="15" cy="12" r="1.5" fill="#060613" />
-        <path d="M12 10.5V13.5M12 10.5L14 11.5" stroke="#060613" strokeWidth="1.4" />
-      </svg>
-    ),
   },
   {
     name: "Linux",
-    color: "#FBBF24",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg",
     desc: "VPS ops, SSH, reverse proxies & offensive security labs.",
     usedIn: "Self-hosted reverse proxies, pentest lab setups, and terminal automation.",
-    glyph: (
-      <span style={{ fontSize: 24, lineHeight: 1 }} role="img" aria-label="Linux">
-        🐧
-      </span>
-    ),
   },
   {
     name: "VS Code",
-    color: "#38BDF8",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg",
     desc: "Daily command center for shipping fast & debugging.",
     usedIn: "Primary IDE across every frontend, backend, and AI workflow.",
-    glyph: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-        <path d="M17.5 3.5L21 5.2V18.8L17.5 20.5L8.5 12L17.5 3.5Z" fill="#0284C7" />
-        <path d="M17.5 3.5L6 14.2L3.5 12.8L17.5 3.5Z" fill="#38BDF8" />
-        <path d="M17.5 20.5L6 9.8L3.5 11.2L17.5 20.5Z" fill="#38BDF8" />
-      </svg>
-    ),
   },
 ];
 
@@ -390,16 +329,32 @@ export default function SpaceSkills() {
                   >
                     <div
                       style={{
-                        width: 44,
-                        height: 44,
+                        width: 48,
+                        height: 48,
                         borderRadius: 12,
-                        background: "rgba(255, 255, 255, 0.04)",
+                        background: "rgba(255, 255, 255, 0.05)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
                       }}
                     >
-                      {tech.glyph}
+                      <img
+                        src={tech.logo}
+                        alt={`${tech.name} logo`}
+                        width={30}
+                        height={30}
+                        loading="lazy"
+                        style={{
+                          width: 30,
+                          height: 30,
+                          objectFit: "contain",
+                          filter: tech.invertOnDark
+                            ? "invert(1) brightness(1.1)"
+                            : tech.greenTint
+                              ? "brightness(0) saturate(100%) invert(68%) sepia(56%) saturate(480%) hue-rotate(102deg) brightness(96%) contrast(94%)"
+                              : "none",
+                        }}
+                      />
                     </div>
                     <span
                       style={{

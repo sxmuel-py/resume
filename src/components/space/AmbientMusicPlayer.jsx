@@ -93,26 +93,29 @@ export default function AmbientMusicPlayer() {
       clearInterval(timerRef.current);
       timerRef.current = null;
     }
-    if (masterGainRef.current && ctxRef.current) {
+    const oldCtx = ctxRef.current;
+    const oldMaster = masterGainRef.current;
+    ctxRef.current = null;
+    masterGainRef.current = null;
+
+    if (oldMaster && oldCtx) {
       try {
-        const now = ctxRef.current.currentTime;
-        masterGainRef.current.gain.cancelScheduledValues(now);
-        masterGainRef.current.gain.setTargetAtTime(0.0001, now, 0.22);
+        const now = oldCtx.currentTime;
+        oldMaster.gain.cancelScheduledValues(now);
+        oldMaster.gain.setTargetAtTime(0.0001, now, 0.15);
       } catch {
         // ignore
       }
     }
-    setTimeout(() => {
-      if (ctxRef.current) {
+    if (oldCtx) {
+      setTimeout(() => {
         try {
-          void ctxRef.current.close();
+          if (oldCtx.state !== "closed") void oldCtx.close();
         } catch {
           // ignore
         }
-        ctxRef.current = null;
-        masterGainRef.current = null;
-      }
-    }, 450);
+      }, 350);
+    }
   };
 
   const playChord = (ctx, dest, track, freqs) => {
@@ -135,10 +138,10 @@ export default function AmbientMusicPlayer() {
       filter.frequency.setValueAtTime(track.filterHz + idx * 120, now);
       filter.Q.setValueAtTime(0.7, now);
 
-      const peak = idx === 0 ? 0.08 : 0.044;
+      const peak = idx === 0 ? 0.16 : 0.095;
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(peak, now + 1.35);
-      gain.gain.setValueAtTime(peak * 0.85, now + durationSec - 1.5);
+      gain.gain.exponentialRampToValueAtTime(peak, now + 0.9);
+      gain.gain.setValueAtTime(peak * 0.85, now + durationSec - 1.3);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec + 0.35);
 
       osc.connect(filter);

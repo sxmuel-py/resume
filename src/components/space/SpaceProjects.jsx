@@ -14,6 +14,7 @@ import {
   TrendingUp,
   ShoppingBag,
   Terminal,
+  Bell,
 } from "lucide-react";
 import { PurpleBrushUnderline } from "./MagneticButton";
 
@@ -98,6 +99,42 @@ const PROJECTS = [
           alt="CIS Help Desk official logo"
           style={{ width: "100%", height: "100%", objectFit: "contain" }}
         />
+      </div>
+    ),
+  },
+  {
+    id: "school-bell",
+    shortLogo: "BELL",
+    title: "Automated School Bell",
+    subtitle: "Timetable & PA Bell Control · CIS",
+    status: "School Systems MVP",
+    accent: "#f97316",
+    gradient: "linear-gradient(135deg, rgba(249, 115, 22, 0.24) 0%, rgba(15, 23, 42, 0.92) 70%)",
+    summary:
+      "Timetable-driven automated school bell & PA control system designed for Children's International School Lekki — automating period ringing with manual override, pause/emergency-stop controls, local HTML5 audio playback, and full action audit logs.",
+    highlights: [
+      "Automated bell triggering synced to active school period timetables",
+      "Instant manual bell override, pause/resume, and emergency-stop safety controls",
+      "Offline-ready local schedule persistence with HTML5 Audio PA playback & event logs",
+    ],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "HTML5 Audio", "Scheduler"],
+    liveUrl: null,
+    githubUrl: "https://github.com/sxmuel-py/alarm-sys",
+    logoRender: () => (
+      <div
+        style={{
+          width: 48,
+          height: 48,
+          borderRadius: 14,
+          background: "linear-gradient(135deg, #fb923c 0%, #ea580c 100%)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          boxShadow: "0 8px 22px rgba(249, 115, 22, 0.35)",
+          color: "#ffffff",
+        }}
+      >
+        <Bell size={22} />
       </div>
     ),
   },

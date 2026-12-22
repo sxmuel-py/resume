@@ -61,6 +61,47 @@ const PROJECTS = [
     ),
   },
   {
+    id: "cis-helpdesk",
+    shortLogo: "CIS",
+    title: "CIS Help Desk",
+    subtitle: "IT Service Management · CIS Lagos",
+    status: "Live Production",
+    accent: "#06b6d4",
+    gradient: "linear-gradient(135deg, rgba(6, 182, 212, 0.24) 0%, rgba(15, 23, 42, 0.92) 70%)",
+    summary:
+      "Custom internal IT helpdesk & service management platform built for Children's International School Lagos — converting support Gmail threads into structured tickets with AI-assisted triage, duplicate-free reply threading, and real-time operational dashboards.",
+    highlights: [
+      "Automated Gmail-to-ticket intake with noise/newsletter filtering and thread-aware reply matching",
+      "AI-assisted ticket triage & priority classification with deterministic keyword fallback",
+      "Role-aware IT technician queues, ticket ownership tracking, internal notes, and live status updates",
+    ],
+    tech: ["Next.js", "TypeScript", "Supabase", "Gmail API", "AI Triage", "Tailwind CSS"],
+    liveUrl: "https://cis-support-pro.vercel.app",
+    githubUrl: "https://github.com/sxmuel-py/cis-support-pro",
+    logoRender: () => (
+      <div
+        style={{
+          width: 48,
+          height: 48,
+          borderRadius: 14,
+          background: "rgba(255, 255, 255, 0.94)",
+          border: "1px solid rgba(6, 182, 212, 0.35)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: 5,
+          overflow: "hidden",
+        }}
+      >
+        <img
+          src="/assets/logos/cis-helpdesk.png"
+          alt="CIS Help Desk official logo"
+          style={{ width: "100%", height: "100%", objectFit: "contain" }}
+        />
+      </div>
+    ),
+  },
+  {
     id: "presencepilot",
     shortLogo: "PP",
     title: "PresencePilot",

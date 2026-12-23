@@ -243,10 +243,10 @@ export default function SpaceHero() {
                 </svg>
               </a>
               <a
-                href="mailto:ixsamuel19@gmail.com"
+                href="mailto:hello@samuelolatidoye.space"
                 className="social-icon-btn"
                 aria-label="Email Samuel"
-                title="ixsamuel19@gmail.com"
+                title="hello@samuelolatidoye.space"
               >
                 <Mail size={18} />
               </a>

@@ -42,7 +42,7 @@ const Contact = () => {
         </div>
 
         <a
-          href="mailto:contact@samuelolatidoye.space"
+          href="mailto:hello@samuelolatidoye.space"
           style={{
             fontSize: "clamp(22px, 4vw, 36px)",
             fontWeight: "700",
@@ -66,8 +66,8 @@ const Contact = () => {
           gap: "8px",
         }}>
           <span>Secondary:</span>
-          <a href="mailto:ixsamuel19@gmail.com" style={{ color: "var(--accent-apple)", textDecoration: "none" }}>
-            ixsamuel19@gmail.com
+          <a href="mailto:hello@samuelolatidoye.space" style={{ color: "var(--accent-apple)", textDecoration: "none" }}>
+            hello@samuelolatidoye.space
           </a>
         </div>
       </div>

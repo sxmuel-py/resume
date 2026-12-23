@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
 
-const EMAIL = "ixsamuel19@gmail.com";
+const EMAIL = "hello@samuelolatidoye.space";
 
 export default function SpaceContact() {
   const [copied, setCopied] = useState(false);
